@@ -1,0 +1,277 @@
+A prediction before the data||Compare both machines|Check the sample sizes|Question the common rate
+How often will the next trial succeed?||Count the passes|Divide by all ten trials|State a prediction assumption
+Which quantity is unknown?||Define a pass|Assign its probability|Take the complement
+A model for repeated trials||Record ten indicators|Add their values|Distinguish Y from y
+One ordering or any ordering?||Fix one ordering|Choose two positions|Count each pair once
+What is the likelihood?||Fix the observed count|Vary the proposed rate|Add all orderings
+Try the two proposed probabilities||Set the pass rate|Find the failure rate|Multiply all factors
+Which values make two successes likely?||Use the same evidence|Cancel the common factor|Interpret the ratio
+What does the prior say?||Draw the unit interval|Mark the cutoff|Measure the remaining area
+How to read Bayes’ rule||Start with a prior|Weight it by likelihood|Normalize the product
+Bayes’ rule combines prior and likelihood||Vary the integration point|Add the weighted values|Divide by their total
+Read the two shapes of a beta density||Read each exponent|Add one for each shape|Calculate the mean
+Two successes and eight failures||Count passes and failures|Add to the prior shapes|Identify the posterior
+How strongly does the prior matter?||Keep the data fixed|Move the prior slider|Compare the two means
+Prior odds and posterior odds||Write odds in one direction|Multiply by the ratio|Convert odds to probability
+A second inspection team||Swap passes and failures|Swap the posterior shapes|Compare the means
+The same proportion in a larger sample||Count the failures|Update both shapes|Compare the prior influence
+What have we learned from ten trials?||Recall the two shapes|Draw a pass probability|Simulate one outcome
+What should we predict for trial eleven?||Fix a possible pass rate|Weight by posterior density|Average all possible rates
+A new observation arrives||Record the extra pass|Update one shape|Check the full sample
+Which decision would cost less?||Pick a possible truth|Subtract each estimate|Compare squared errors
+How should we choose a point estimate?||Separate the variance|Minimize the squared gap|Identify the decision
+What does a posterior draw tell us?||Draw 10,000 rates|Test each against 0.30|Average the indicators
+Would the model reproduce the data?||Compare the two orders|Hold the count fixed|Check what the count loses
+One last prediction||Start at the original data|Add two failures|Divide by the new total
+Two future failures||Predict one failure|Update after that failure|Multiply both chances
+Dependence after averaging||Compute the joint chance|Multiply marginal chances|Compare the two results
+A decision with a cost||List the two mistakes|Weight each by its chance|Choose the lower cost
+An analysis someone else can run||Identify the raw counts|Recover the commands|Recreate the summary
+The question behind the code||Define one interval|Record its exposure|Check for missing counts
+What runs where in RStudio?||Save the script|Restart the session|Run from the top
+Create a vector and check the total|vectors|Create the vector|Check length and sum|Divide to verify the mean
+Indexing and arithmetic|vectors|Follow each position|Double each entry|Apply the selection rule
+A logical vector can estimate a probability||Test each count|Encode true as one|Average all five results
+Missing observations change the denominator||Identify the missing entry|Count observed values|Compare with a real zero
+Rows and columns in a data frame|data-sets|Read the score column|Test each row|Keep the matching names
+Filtering a vector||Find matching positions|Select the original counts|Average only those counts
+A missing value in the last row||Remove the missing row|Recalculate with zero|Check both denominators
+A reproducibility check||Locate the first use|Find the assignment|Test after a restart
+A probability calculation in R|reading-a-binomial-tail-in-r|Name the event|Choose the R function|Identify random output
+Read a distribution function name|reading-a-binomial-tail-in-r|Read the prefix|Identify the distribution|Check argument order
+Exactly two or at least two?|reading-a-binomial-tail-in-r|Include the boundary|List excluded counts|Subtract their probability
+How do counts become function inputs?||Identify prior shapes|Separate the two counts|Add each to its shape
+Write the update once||Trace the function call|Read the named result|Check the input range
+Simulating a posterior||Set the random seed|Draw the probabilities|Check the sample average
+An exact calculation checks the simulation||Locate both endpoints|Read the median|Check the upper tail
+Packages and a clean session|r-packages|Load dependencies|Record package versions|Test the saved analysis
+A quick debugging exercise||Check shape order|Compute the mean by hand|Compare with the script
+A simulation check||Compute the tail area|Multiply by 10,000|Allow sampling variation
+An off-by-one error||List the excluded counts|Check the boundary mass|Correct the cutoff
+Changing the prior in a function||Start with shapes 2 and 4|Count failures separately|Check both returned shapes
+Who belongs in the denominator?||Read the word “among”|Restrict the population|Count the overlap
+A survey with four income groups||Identify the known event|Find the common numerator|Choose the denominator
+A partition divides the sample space||List disjoint groups|Weight each degree rate|Add the four products
+Compute the denominator||Use equal weights|Compute the total rate|Keep the top contribution
+Reverse the conditioning||Restrict to graduates|Divide joint by total|Check the four shares
+How would the answer change in another sample?||Move the group weight|Hold degree rates fixed|Watch the denominator
+The calculation in R||Multiply element by element|Sum joint probabilities|Normalize the vector
+Reconstruct the table||Count non-graduates|Sum across groups|Compute the top share
+A different sampling plan||Update group weights|Keep the same rates|Sum the new products
+A change in the base rate||Reuse the top contribution|Divide by the new total|Compare both samples
+A random count||List possible outcomes|Calculate an average|Check if it can occur
+A mass function assigns probability to points|exm-binomial|Choose the pass positions|Multiply the trial chances|Sum over orderings
+Quantiles locate probability mass||Start at the target level|Find the first crossing|Read the horizontal value
+What does the mean summarize?|def-expectation|Weight possible counts|Average their squares|Subtract the squared mean
+Independence depends on what we know|exm-conditional-independence|Condition on the rate|Average the joint chance|Subtract the product
+Build a joint distribution||Arrange a two-way table|Find row and column sums|Compare with the product
+Read a conditional distribution||Select the relevant row|Divide by its total|Average the binary outcome
+A quantile at a jump||Accumulate the masses|Find the first crossing|Repeat for the higher level
+The information in the order||Record the order|Keep only the total|Identify lost information
+What changes when we reorder a batch?|def-exchangeability|Write the two patterns|Count defects in each|Compare joint probabilities
+Conditional independence gives exchangeability|thm-conditional-iid|Fix a batch rate|Multiply in sequence|Average over the rates
+Which batch produced the defect?|a-latent-parameter-model|Weight both batch types|Add the two joint chances|Normalize both weights
+Can one observation change the next prediction?|fig-read-defect|Recall the updated weights|Weight each defect rate|Sum for the next item
+What de Finetti’s theorem says||Choose a latent rate|Generate trials given it|Remove the conditioning
+A finite counterexample||List both possible orders|Check their probabilities|Condition on the first draw
+A probability for one sequence||Calculate one ordering|Reverse the ordering|Add both probabilities
+Sampling without replacement||List the possible pairs|Average the product|Subtract the product of means
+Extending an exchangeable pair||Try a third outcome|Check all three pairs|Look for a contradiction
+A survey as a sampling model||Identify one response|Check for a common rate|Assess independence
+The happiness survey||Define the population|Specify a yes response|Name the target proportion
+Reduce the responses to a count||Count yes responses|Subtract to get no counts|Form the likelihood
+Why does conjugacy work?|def-conjugate-prior|Write the prior powers|Add the observed powers|Read the updated shapes
+How much does each source contribute?||Separate the two means|Calculate their weights|Check the weights sum to 1
+A posterior for the survey||Add one to each count|Divide by total shape|Read the 95% endpoints
+An informative prior||Use the new prior shapes|Update using 118 and 11|Compare posterior means
+A smaller survey||Hold ten interviews fixed|Update under both priors|Compare the gap
+A second round of interviews||Retain the old posterior|Add new yes responses|Add new no responses
+A small sample with two successes||Identify the pass rate|Count future trials|List possible outcomes
+How much does prior strength change the answer?||Keep two passes fixed|Increase prior strength|Track peak and mean
+Central credible intervals||Split the omitted area|Find the two quantiles|Check the tail probability
+Which interval contains the densest values?|def-hpd|Locate the highest density|Lower the density cutoff|Compare tail areas
+Two meanings of coverage|def-bayesian-coverage|Decide what stays fixed|Identify what varies|Interpret the 95% claim
+From a probability to a future count|def-posterior-predictive|Condition on a pass rate|Write a binomial mass|Average over the posterior
+Why does a beta function appear?|def-posterior-predictive|Match the two powers|Integrate the kernel|Form a ratio of areas
+Predicting another count|fig-read-four-trials|Choose future positions|Update both powers|Check a single future trial
+A predictive mean and variance||Add four expectations|Account for dependence|Compare variances
+An interval for a new count||Scale the rate interval|Name what it describes|Add sampling variation
+The chance of no successes||Predict one failure|Update the failure chance|Compare with a fixed rate
+Two observation windows||Sum arrivals|Sum observation times|Compute events per hour
+A rate for count data||Write one Poisson mass|Multiply over intervals|Collect rate terms
+The gamma update|gamma-distribution|Add events to shape|Add exposure to rate|Check the time unit
+Two groups in the birth-count example|exm-birth-rates|Separate both groups|Update rates independently|Check the two exposures
+Two posterior means and two predictions|exm-birth-rates|Divide each shape by rate|Compute each zero chance|Compare the two rows
+What changes when we predict a person?|exm-birth-rates|Compare rate curves|Compare count masses|Explain the overlap
+What makes the two updates alike?||Isolate the data summary|Read the parameter|Find the normalizer
+Conjugacy in natural parameters||Recover the prior total|Add the observed total|Divide by combined weight
+The next observation||Update the gamma shapes|Find the rate variance|Add Poisson variation
+Updating with exposure||Compute total exposure|Update both parameters|Scale to two hours
+A prediction for a longer interval||Average count variation|Scale the rate variance|Add both contributions
+An empty observation window||Count new events|Increase exposure|Update the denominator
+Two unknown rates||Identify the two rates|Draw one pair|Compare within the pair
+Which group has the higher rate?||Draw the comparison region|Multiply both densities|Integrate over the region
+An integral as an average||Transform each draw|Sum transformed values|Divide by draw count
+One quantity we can check exactly||Compute the exact mean|Compare the sample mean|Estimate simulation error
+How many draws are enough?||Extend the simulation|Follow the running mean|Check the reference line
+Why does accuracy improve slowly?|fig-read-mcse|Find the spread of a draw|Divide by square root of S|Scale the draw count
+Compare the rates in pairs|exm-rate-comparison|Generate paired rates|Compare within pairs|Average binary results
+The pairing assumption matters||Check factorization|Preserve joint draws|Consider shuffling
+Transform each draw before averaging|posterior-inference-for-arbitrary-functions|Transform first|Average first instead|Compare the two odds
+An accuracy target||Estimate indicator variance|Set an error target|Solve for the draw count
+Two estimates from one sample||Separate two error sources|Increase the draw count|Check which spread changes
+Precision without a pilot run||Find the largest variance|Square the error target|Solve for the minimum size
+A rate comparison becomes a prediction||Compare sampled rates|Generate individual counts|Check for reversals
+Predict a new observation from each group||Draw one rate per group|Generate Poisson counts|Subtract in group order
+Where does predictive variation come from?||Hold the rate fixed|Find the count variance|Average across rates
+Why did 97% become about 48%?||Add both variance terms|Consider ties|Compare the two events
+A posterior predictive check|posterior-predictive-model-checking|Replicate the design|Measure the same feature|Locate the observed value
+A discrepancy worth investigating|posterior-predictive-model-checking|Compute mean and variance|Form their ratio|Check for a zero mean
+Planning a simulation||Write indicator variance|Set the desired error|Isolate the draw count
+Three possible outcomes||Account for all outcomes|Remove ties|Renormalize the remainder
+A replicated sample||Draw a shared rate|Generate 44 counts|Count zeros per replicate
+A check for excess zeros||Check how zeros are coded|Compare exposures|Consider model changes
+Two parameters for one sample||Invert the variance|Double the precision|Invert and take a square root
+Nine midge measurements||Inspect the measurements|Compute both summaries|Identify uncertain quantities
+A normal sampling model||Specify the mean|Convert precision to variance|Write the observation model
+Independent priors for mean and precision|a-semi-conjugate-prior-distribution|Choose the two priors|Check the gamma convention|Check prior independence
+A grid as a benchmark||Evaluate each grid point|Normalize the weights|Sum along one dimension
+From a likelihood to a surface||Multiply both priors|Apply the likelihood|Rescale the log weights
+Marginalizing four grid cells||Sum all four weights|Compute row totals|Compute column totals
+A nonuniform grid||Compare cell densities|Check the cell areas|Approximate probability mass
+The midge model||Fix precision|Vary the mean|Discard constant factors
+Collect terms in the mean||Centre the observations|Expand the square|Cancel the cross term
+From two sources of precision to one||Add prior precision|Add data precision|Weight the two means
+The mean update is normal||Invert total precision|Find the conditional mean|Convert variance to SD
+What if precision starts at 100?||Substitute the precision|Use the observed sum|Read conditional spread
+The precision update is gamma||Fix the new mean|Sum squared residuals|Update the gamma rate
+Reading the quadratic||Identify the linear term|Read quadratic curvature|Recover the mean
+One precision update by hand||Start with the residual sum|Update shape and rate|Divide shape by rate
+An extreme starting value||Reduce data precision|Track the total precision|Identify the limiting law
+Two draws make one iteration||Compute the conditional law|Draw a new mean|Update precision
+One sweep of the sampler||Use the old precision|Use the new mean|Store both draws
+What does a Gibbs path look like?|fig-read-sweep|Increase correlation|Check the step lengths|Compare the explored area
+The full R loop||Initialize the precision|Alternate the draws|Summarize retained values
+Comparing a chain with a grid||Compare the centres|Compare both tails|Check simulation error
+Why the target distribution stays invariant||Keep one marginal fixed|Sample its partner|Recover the joint law
+Which draw belongs in the second update?||Identify the first update|Check the second input|Compare transition rules
+Checking the implementation||Store both parameters|Transform each precision|Average on the desired scale
+A comparison with the grid||Refine the grid|Compare independent runs|Quantify tail uncertainty
+The chain never leaves a narrow band||Inspect the correlation|Change the update direction|Compare effective sizes
+A small model with a known answer||List the five observations|Supply the vector length|Leave predictions unknown
+Five counts with one common rate||Check equal exposure|Add the five counts|Confirm the sample size
+What does BUGS syntax describe?||Find the observed nodes|Read the rate prior|Identify random quantities
+A model with a future count||Trace the loop|Find the shared parent|Identify the future node
+Check the distribution conventions|bugs-syntax-rules|Check parameter order|Square the standard deviation|Invert the variance
+Which parameters should JAGS recover?||Add the observed events|Add observation windows|Divide new shape by rate
+Work out the benchmark first|fig-read-gamma-tail|Evaluate the gamma mean|Locate the cutoff|Compute the lower area
+A dependency diagram in words||Follow the shared rate|Condition on its value|Average over the posterior
+An exact prediction||Compute rate variance|Add count variation|Take both square roots
+A different prior convention||Identify the given scale|Take the reciprocal|Check the prior mean
+Rebuild the model before sampling||Load the interface|Define the model string|Check the exact benchmark
+Initialize three chains||Construct the data list|Choose separate starts|Compile three chains
+Draw and retain samples||Allow initial adaptation|Monitor the two nodes|Keep chains identifiable
+Rate or observation?||Read both column means|Compare standard deviations|Locate the future count
+A diagnostic beyond the mean||Test each retained draw|Average the indicators|Compare with the exact area
+What if the data list has a typo?||Match names exactly|Check the vector length|Check observed values
+What if the prior is on the wrong scale?||Read shape and rate|Compute prior moments|Update under the new rate
+A model change||Change the exposure|Adjust the Poisson mean|Recalculate the posterior
+A check on the monitored quantities||Match the common mean|Look at the spreads|Identify each monitored node
+A Monte Carlo discrepancy||Subtract the benchmark|Estimate simulation error|Compare on that scale
+When the model runs but the result is wrong||Check the data total|Recompute the shape|Compare exact means
+A target with three modes||Locate the three peaks|Inspect chain starts|Check for missing modes
+Can a stable mean be misleading?||Weight component means|Add the contributions|Compare a trapped chain
+The target and an independent sample||Locate the middle peak|Read its mixture weight|Compare sample frequencies
+Independent sampling gives a benchmark||Sample a component|Draw a normal value|Tabulate selected labels
+Why might Gibbs get stuck?|a-gibbs-sampler-for-the-mixture-distribution|Fix the current value|Weight each density|Normalize the three weights
+How does a trace change with dependence?||Increase dependence|Follow consecutive draws|Check exploration
+The autocorrelation function||Locate lag zero|Compare adjacent draws|Follow the decay
+Add the correlations at positive lags||Sum the geometric series|Include both directions|Substitute the correlation
+Effective sample size|fig-read-ess|Count retained draws|Measure serial dependence|Compute effective size
+An error bar for the simulation||Estimate posterior spread|Find the effective size|Compute error of the mean
+The variance of the mixture||Average within-group spread|Add between-group variance|Check the trapped chain
+A separate measure of precision||Compute both divisors|Divide the same run length|Compare effective sizes
+The uncertainty in a simulation average||Set the error target|Rearrange the formula|Square the ratio
+One target and four starting values||Identify the tail event|Vary starting positions|Check visits to the tail
+Why start chains in different places?||Separate initial states|Compare trace ranges|Count mode transitions
+How much do the chain means disagree?||Estimate within-chain spread|Compare chain means|Combine both estimates
+What does a scale diagnostic compare?|step-11-gelmanrubin-diagnostic|Take the variance ratio|Convert to a scale ratio|Check the separate traces
+A diagnostic for the actual question||Choose a threshold|Form the indicator trace|Assess its own precision
+Would thinning solve the problem?||Count retained values|Compare information lost|Check which modes were seen
+A failure hidden by agreement||Inspect the common start|Compare region occupancy|Plan dispersed starts
+A diagnostic for a rare event||Mark exceedances|Count separate runs|Check serial dependence
+Reading a disagreement||Compare the chains|Compute the pooled result|Check for cancellation
+What to report with a probability estimate||Identify indicator spread|Use its effective size|Report simulation error
+Two measurements on each subject||Identify the two units|Read both variances|Locate their covariance
+What does one coordinate tell us about another?||Read the mean vector|Read the covariance|Predict a direction of change
+Read a covariance matrix|def-covariance|Find diagonal variances|Scale the covariance|Check the determinant
+Contours of equal density|geometric-intuition|Locate the centre|Trace a density contour|Compare spread by direction
+The quadratic form measures distance|def-quadratic-form|Subtract the centre|Apply precision weights|Take the inner product
+The density and its normalizing constant|the-density-function|Measure displacement|Apply the volume factor|Check for singularity
+A unit change in the covariance matrix||Rescale the first score|Update both covariances|Compare correlations
+Two directions of departure||Standardize both changes|Square the distances|Compare densities
+Can this be a covariance matrix?||Check correlation bounds|Compute the determinant|Decide feasibility
+A prediction with two scores||Identify the missing score|Read the marginal mean|Find the initial spread
+A marginal keeps one block|marginal-distributions|Keep the second entry|Take its diagonal variance|Write the marginal law
+The conditional mean is linear||Centre the first score|Apply the regression slope|Add the baseline mean
+What happens to uncertainty?||Square the correlation|Find the residual fraction|Scale the second variance
+Try a different correlation||Change the correlation|Follow the centre|Compare the spreads
+Prediction for a first score of 60|fig-read-conditional|Subtract 48 from 60|Adjust the second mean|Take the residual SD
+Predict in the other direction||Switch the predictor|Change the denominator|Apply the reverse slope
+Standardize before conditioning||Use the standardized input|Multiply by correlation|Compute residual spread
+A score at the population mean||Set the deviation to zero|Check the resulting mean|Recalculate the variance
+Unknown means and covariance||Identify missing entries|Specify a joint model|Check missingness assumptions
+Updating the mean vector|a-semiconjugate-prior-for-the-mean-vector|Invert both covariances|Add their precisions|Invert the result
+How do we compute a posterior mean vector?||Compute the weighted sum|Apply posterior covariance|Draw the mean vector
+Updating the covariance|conditional-posterior-of-the-covariance-matrix|Centre each row|Sum outer products|Update the covariance
+Impute a missing measurement|missing-data-and-imputation|Keep the observed score|Draw its missing partner|Repeat across parameter draws
+When is zero correlation enough?||Check joint normality|Set covariance to zero|Compare conditional laws
+A one-dimensional check||Add scalar precisions|Invert to obtain variance|Weight the observed mean
+One iteration with missing data||Complete missing entries|Update the parameters|Revisit missing entries
+Checking an imputation||Hide known values|Refit without them|Check interval coverage
+Eight predictors and forty observations||Count predictors|Check the scale of each|Assess noise in the slopes
+Predicting a new response||Specify the target|Separate signal and noise|Choose the right prediction
+A Gaussian observation model||Form residuals|Square and add|Scale by noise variance
+A prior for plausible coefficients||Separate the intercept|Standardize predictors|Set a plausible slope scale
+What does the normal prior charge?||Write the data term|Add the prior term|Remove the common scale
+Ridge regression as a posterior mode|bayesian-interpretation-of-ridge-regression|Rescale the objective|Identify the penalty|Minimize over slopes
+Shrinkage along a single direction||Start with penalty zero|Increase the penalty|Find the halfway point
+The lasso uses a different prior|bayesian-interpretation-of-the-lasso|Switch to absolute values|Inspect the corner at zero|Interpret the mode
+Eight simulated coefficients|a-simple-simulation-ordinary-least-squares-versus-ridge-style-shrinkage|Locate the known slopes|Read each fitted row|Compare with the truth
+Look at all eight coefficients|discussion-of-the-plot|Compare all eight slopes|Inspect the zero slopes|Plan a held-out check
+One coefficient by hand||Divide the two variances|Add the penalty|Solve for the slope
+What a zero estimate means||Identify the mode|Check prior continuity|Assess exact zero mass
+A change of units||Convert predictor units|Preserve fitted values|Rescale the slope prior
+What are we predicting?||Identify the new input|Compute the fitted mean|Identify additional noise
+A distribution for the coefficients||Add precision matrices|Invert for covariance|Compute the mean vector
+What belongs in a prediction interval?||Propagate slope uncertainty|Add observation noise|Identify the prediction target
+What the predictive band represents|a-simple-predictive-simulation|Generate a new response|Take pointwise quantiles|Inspect boundary widths
+How well do predictions travel?||Split training and test data|Fit within each split|Compare held-out losses
+Choosing a prior scale||Double the prior SD|Square the scale change|Update the penalty
+Two intervals at one input||Square the two spreads|Add independent variances|Form both intervals
+A validation split||Define future patients|Choose the splitting unit|Prevent information leakage
+Comparing uncertainty estimates||Compare mean errors|Check predictive widths|Score the distributions
+Approximating a joint posterior||Keep both marginals|Multiply the densities|Check lost dependence
+What becomes expensive?||Identify the decision|Name the relevant summary|Assess approximation risk
+Choose a family of approximations||Choose a candidate family|Measure divergence|Find the best candidate
+What does the divergence measure?|def-kl|Draw from the candidate|Subtract log densities|Average the difference
+A bound we can optimize|the-elbo|Substitute Bayes’ rule|Group the varying terms|Keep evidence fixed
+What does mean field discard?|mean-field-variational-inference|Separate the coordinates|Multiply their densities|Check possible covariance
+A Gaussian approximation to a wavy target|a-simple-variational-approximation-example|Compare the peaks|Inspect the two tails|Identify a sensitive estimate
+A contrast between coefficients||Add the two variances|Subtract twice the covariance|Repeat under independence
+Reading the evidence bound||Compute the change in bound|Keep evidence fixed|Infer the change in divergence
+A test for an approximate posterior||Compute paired differences|Estimate both tail areas|Check simulation error
+Predicting between measurements||Identify the latent signal|Locate the measurement|Compare input distances
+A prior on a function||Select a finite input grid|Stack the function values|Specify their joint law
+The kernel controls similarity|the-kernel-function|Measure input distance|Divide by length scale|Evaluate the covariance
+How far does a measurement reach?||Hold amplitude fixed|Increase length scale|Compare both marked points
+A covariance matrix on three inputs||Compute pairwise distances|Apply the kernel|Check symmetry and diagonal
+Draw functions before fitting|simulating-prior-draws-from-a-gp|Draw all values jointly|Compare nearby points|Vary the length scale
+Construct the covariance blocks||Build training covariances|Add noise on the diagonal|Compute new covariances
+Gaussian process prediction||Solve two linear systems|Predict the signal|Compute remaining variance
+One noisy observation|fig-read-gp|Evaluate the covariance|Update the latent signal|Add noise for prediction
+How would we check an approximation?||Select a benchmark case|Compare the same targets|Inspect tail coverage
+A final modelling decision||Check observation noise|Review the prior kernel|Compare training inputs
+A calculation at distance one||Fix the distance at one|Substitute each length scale|Compare correlations
+What happens at a training input?||Combine signal and noise|Update the latent value|Predict a new measurement
+Far from the training data||Increase the input distance|Track the cross-covariance|Recover the prior

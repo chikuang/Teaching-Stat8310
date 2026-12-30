@@ -194,6 +194,10 @@ It makes optimization easier, but it can underestimate posterior dependence.
 A common limitation of variational inference is that it may underestimate posterior uncertainty, especially when the true posterior has strong dependence.
 :::
 
+**How can correct marginals give a wrong interval?** This example isolates the effect of removing dependence. Start with two jointly normal coefficients. Each has mean zero and variance one. Their correlation is 0.8. Subtracting them cancels some shared variation. The variance of the difference is $1+1-2(0.8)=0.4$.
+
+![Keep both marginal distributions and set the covariance to zero. The variance becomes 2, widening the dashed curve.](lectures/figures/contrast.png){#fig-read-contrast width="78%" fig-alt="For two standard normal marginals the difference has variance 0.4 with correlation 0.8 and variance 2 under independence."}
+
 ### Variational inference versus MCMC
 
 The table below summarizes the broad comparison.
@@ -431,6 +435,10 @@ f \sim \mathcal{GP}(m,k)
 $$
 
 This is one reason the multivariate Gaussian distribution is so central in modern Bayesian modeling.
+
+**How far does a single measurement reach?** Use a zero prior mean and a squared-exponential kernel with unit amplitude and unit length scale. Observe 2 at input zero. With unit prior variance and noise variance 0.25 the posterior mean there is $2/1.25=1.6$. At input one the covariance is $e^{-1/2}$. Multiplying by 1.6 gives a posterior mean near 0.970.
+
+![The shaded band covers the latent signal pointwise. For a new measurement, add 0.25 to the latent variance first.](lectures/figures/gp.png){#fig-read-gp width="78%" fig-alt="The latent mean peaks at 1.6 at input zero and falls to 0.970 at one. The uncertainty band grows away from zero."}
 
 ## Bigger picture: modern Bayesian statistics
 

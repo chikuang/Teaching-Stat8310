@@ -62,7 +62,7 @@ The following topics are tentative. The lecture schedule will be announced.
 
 ::: {.content-visible when-format="pdf"}
 
-Choose a chapter for all slides, a topic for the notes or a lecture for one 75-minute class.
+Choose a chapter for all slides, a topic for the notes or a lecture for an individual slide deck.
 
 ```{=latex}
 \begingroup

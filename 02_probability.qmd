@@ -173,8 +173,12 @@ $$
 
 Note that $\{H1,H2,H3,H4\}$ is a partition and so these probabilities sum to 1. Let $E$ be the event that a randomly sampled person from the survey has a college education. From the survey data, we have $$\{\mathrm{Pr}(E\mid H_1), \mathrm{Pr}(E\mid H_2),\mathrm{Pr}(E\mid H_3), \mathrm{Pr}(E\mid H_4)\} = \{.11, .19, .31, .53\}.$$ These probabilities do not sum to 1 - they represent the proportions of people with college degrees in the four different income subpopulations $H_1, H_2, H_3$ and $H_4$. Now let’s consider the income distribution of the college-educated population. Using Bayes’ rule we can obtain
 
-$\{\mathrm{Pr}(H_1\mid E), \mathrm{Pr}(H_2\mid E), \mathrm{Pr}(H_3\mid E), \mathrm{Pr}(H_4 \mid E)\} = \{0.09, 0.17, 0.27, 0.47\} ,$ and we see that the income distribution for people in the college-educated population differs markedly from $\{0.25, 0.25,0.25,0.25\}$, the distribution for the general population. Note that these probabilities do sum to 1 - they are the conditional probabilities of the events in the partition, given $E$.
+$\{\mathrm{Pr}(H_1\mid E), \mathrm{Pr}(H_2\mid E), \mathrm{Pr}(H_3\mid E), \mathrm{Pr}(H_4 \mid E)\} = \{0.096, 0.167, 0.272, 0.465\} ,$ and we see that the income distribution for people in the college-educated population differs markedly from $\{0.25, 0.25,0.25,0.25\}$, the distribution for the general population. Note that these probabilities do sum to 1 - they are the conditional probabilities of the events in the partition, given $E$.
 :::
+
+**Which group goes in the denominator?** Imagine 100 people per quartile. Multiplying each graduation rate by 100 gives the four bar heights. Among the 100 people in the top quartile, 53 have degrees. Across all quartiles, 114 people have degrees.
+
+![Among graduates the top quartile accounts for $53/114\approx46.5\%$. The numerator stays the same.](lectures/figures/graduates.png){#fig-read-graduates width="78%" fig-alt="Counts of graduates by income quartile are 11, 19, 31 and 53. The last quartile accounts for 53 of 114 graduates."}
 
 In Bayesian inference, ${H_1, . . . ,H_K}$ often refer to disjoint hypotheses or states of nature and $E$ refers to the outcome of a survey, study or experiment. To compare hypotheses *post-experimentally*, we often calculate the following ratio: $$
 \begin{aligned}
@@ -424,13 +428,19 @@ $$ The standard deviation is the square root of the variance, denoted as $\mathr
 ## Quantile
 
 
-The **quantile** of order $\alpha$ of a random variable $Y$ is defined as the value $y_\alpha$ such that $$
-\mathrm{Pr}(Y \leq y_\alpha) = F(y_\alpha) = \alpha
-$$ for $0 < \alpha < 1$. 
+For $0<\alpha<1$, the **quantile** of order $\alpha$ is the lowest cutoff at which the cumulative distribution function $F(y)=\Pr(Y\le y)$ reaches or exceeds $\alpha$. Using the infimum (greatest lower bound), we write
+
+$$
+y_\alpha=\inf\{y:F(y)\ge\alpha\}.
+$$
 
 :::
 
-For example, the median is the quantile of order 0.5, denoted as $y_{0.5}$, which satisfies $\mathrm{Pr}(Y \leq y_{0.5}) = 0.5$. Also, $(y_{0.025},y_{0.975})$ and $(y_{0.25},y_{0.75})$ contains 95% and 50% of the mass of the distribution, respectively.
+The lower median is $y_{0.5}$. For continuous distributions, $F(y_\alpha)=\alpha$, and the intervals from $y_{0.025}$ to $y_{0.975}$ and from $y_{0.25}$ to $y_{0.75}$ contain 95% and 50% of the probability, respectively. For a discrete count the CDF can jump past a requested level.
+
+**Where does the CDF cross one half?** For ten trials with pass probability 0.2, start at cumulative probability 0.5. At one pass the cumulative probability is only 0.376. At two it reaches 0.678.
+
+![The first count to reach or exceed one half is two. A jump can skip 0.5 entirely.](lectures/figures/quantile.png){#fig-read-quantile width="78%" fig-alt="The binomial CDF rises from 0.376 at one to 0.678 at two. Its lower median is two."}
 
 ## Joint Disitrubiton
 
@@ -717,6 +727,10 @@ $$
 This probability depends **only on the number of defective items**, not their order.
 
 Thus, we have exchangeability, even though the $Y_i$ are not independent under this model of belief.
+
+**How does one defect change the batch odds?** Give the low-rate and high-rate batches equal prior probability. Their defect rates are 0.1 and 0.9. After one defect the two joint weights are 0.05 and 0.45. Divide by their sum, 0.50.
+
+![Average the two rates using the new weights. The next defect probability is $0.1^2+0.9^2=0.82$.](lectures/figures/defect.png){#fig-read-defect width="78%" fig-alt="After one defect the high-rate batch has posterior probability 0.9, up from 0.5."}
 
 ::: {#thm-conditional-iid}
 

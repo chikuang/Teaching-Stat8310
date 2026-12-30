@@ -1,8 +1,43 @@
 # Quick Overview
 
-The posterior distribution is obtained from the prior distribution and sampling model via *Bayes’ rule*:
+Let $y$ denote the data we observed and $\theta$ an unknown parameter in the set $\Theta$. The prior density $p(\theta)$, also written $\pi(\theta)$, describes uncertainty before observing $y$. With the data fixed, the sampling model gives a likelihood $L(\theta)=p(y\mid\theta)$. The vertical bar means “given”.
+
+*Bayes’ rule* multiplies the prior by the likelihood and divides by their integral. The denominator averages over all possible values $\theta'$ and makes the posterior density integrate to one.
 
 $$p(\theta \mid y)=\frac{p(y \mid \theta) p(\theta)}{\int_{\Theta} p(y \mid \theta') p(\theta') d \theta'}.$$
+
+## From inspection data to a likelihood
+
+A machine makes $n=10$ parts. Let $Y_i=1$ if part $i$ passes inspection and $Y_i=0$ otherwise. Suppose the outcomes are independent given a common pass probability $\theta$. The random count $Y=\sum_{i=1}^{10}Y_i$ has observed value $y=2$.
+
+1. One specific ordering with two passes and eight failures has probability $\theta^2(1-\theta)^8$.
+2. There are $\binom{10}{2}=45$ ways to place the passes. Adding those equally likely outcomes gives $L(\theta)=\Pr(Y=2\mid\theta)=45\theta^2(1-\theta)^8$.
+3. Compare the same count under two proposed pass probabilities. The factor 45 cancels. At $\theta=0.5$, successes and failures both have probability 0.5.
+
+$$
+\frac{L(0.2)}{L(0.5)}
+=\frac{45(0.2)^2(0.8)^8}{45(0.5)^2(0.5)^8}
+=\frac{0.301989888}{0.0439453125}
+\approx 6.87.
+$$
+
+**How much better does 0.2 fit?** Hold the count fixed at two passes out of ten. Move along the horizontal axis to try different pass probabilities. At 0.2 the chance of this count is 0.3020. At 0.5 it is 0.0439.
+
+![Divide the unrounded heights. The observed count is about 6.87 times as likely under 0.2 as under 0.5.](lectures/figures/likelihood.png){#fig-read-likelihood width="78%" fig-alt="The binomial probability of exactly two passes peaks at 0.2 and drops from 0.3020 to 0.0439 by 0.5."}
+
+This ratio compares probabilities of the **data**. To obtain odds for two hypotheses, multiply their prior odds by this ratio. For a continuous prior, compare posterior probabilities of intervals by integrating the density.
+
+## Updating and predicting
+
+A $\mathrm{Beta}(a,b)$ prior has density proportional to $\theta^{a-1}(1-\theta)^{b-1}$. A uniform prior uses $a=b=1$. After two passes and eight failures, add the counts to the shapes to get $\mathrm{Beta}(3,9)$. The mean of a beta distribution is $a/(a+b)$, so the predicted chance that part eleven passes is $3/12$.
+
+$$
+\Pr(Y_{11}=1\mid y)=\int_0^1 \theta\,p(\theta\mid y)\,d\theta=0.25.
+$$
+
+**What changes after one more pass?** Start with a uniform prior. Two passes and eight failures give posterior shapes 3 and 9. A pass on trial eleven increases only the first shape. The dashed curve shows the updated distribution.
+
+![The next pass probability rises from $3/12=0.25$ to $4/13\approx0.308$.](lectures/figures/update.png){#fig-read-update width="78%" fig-alt="After one more pass the posterior density shifts right and its mean rises from 0.250 to 0.308."}
 
 ## Why Bayesian?
 

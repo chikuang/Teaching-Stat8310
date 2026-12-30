@@ -1,0 +1,233 @@
+# L01A|Which values make two successes likely?|likelihood|How much better does 0.2 fit?|The binomial probability of exactly two passes peaks at 0.2 and drops from 0.3020 to 0.0439 by 0.5.
+$Y_i,\,Y,\,y$|Part $i$ passes if $Y_i=1$ and fails if $Y_i=0$. The total $Y$ is random. We observed $y=2$ passes in $n=10$ trials.
+$\theta,\,1-\theta$|A part passes with probability $\theta$ and fails with probability $1-\theta$. Trials are independent given $\theta$.
+$L(\theta)$|The likelihood is the probability of the observed count, viewed as a function of the proposed pass probability.
+$\pi(\theta),\,p(\theta\mid y)$|The prior describes uncertainty before inspection. The posterior updates it using the count. The bar means “given”.
+>Hold the count fixed at two passes out of ten. Move along the horizontal axis to try different pass probabilities.
+>At 0.2 the chance of this count is 0.3020. At 0.5 it is 0.0439.
+>Divide the unrounded heights. The observed count is about 6.87 times as likely under 0.2 as under 0.5.
+
+# L01B|A new observation arrives|update|What changes after one more pass?|After one more pass the posterior density shifts right and its mean rises from 0.250 to 0.308.
+$\theta,\,y$|The unknown pass probability is $\theta$. The data $y$ contain two passes in ten independent trials given $\theta$.
+$\mathrm{Beta}(a,b)$|The two positive shapes increase by one per pass and per failure, respectively. The mean is $a/(a+b)$.
+$Y_{11}$|A future outcome is 1 for a pass or 0 for a failure. Its predictive probability averages over the posterior for $\theta$.
+$d,\,\mathbb E,\,\mathrm{Var}$|A decision $d$ is a proposed estimate. Expectation averages over uncertainty. Variance averages squared departures from the mean.
+>Start with a uniform prior. Two passes and eight failures give posterior shapes 3 and 9.
+>A pass on trial eleven increases only the first shape. The dashed curve shows the updated distribution.
+>The next pass probability rises from $3/12=0.25$ to $4/13\approx0.308$.
+
+# L02A|A logical vector can estimate a probability|counts|Which intervals pass the test?|The counts at positions 1, 3 and 5 reach the cutoff of three events.
+$y_i$|The count in interval $i$ is one entry of the vector. The five counts in order are 3, 2, 4, 1 and 3.
+$n,\,\bar y$|There are $n=5$ recorded intervals. Their mean $\bar y$ is the sum divided by the number of recorded intervals.
+$y[i]$|R counts positions from one. Brackets select an entry by position or a set of entries by a logical test.
+TRUE, FALSE, NA|A comparison returns true or false. NA indicates missing information. The value zero records an observed absence of events.
+>Read the position along the bottom and the count up the side. Position three has four events.
+>Compare each bar with the line at three. A count exactly on the line also passes.
+>Positions 1, 3 and 5 pass. Averaging the five logical results gives $3/5=0.60$.
+
+# L02B|Exactly two or at least two?|tail|Which bars count towards the tail?|The bar at two carries probability 0.302. The bars at two and above carry 0.624 in total.
+$Y,\,k$|The count $Y$ records passes in ten independent trials, each with probability 0.2. A possible count $k$ runs from 0 to 10.
+$F(k)$|The cumulative distribution function (CDF) adds probabilities through $k$, including $k$ itself.
+$d,\,p,\,q,\,r$|R prefixes request a mass or density, a cumulative probability, a quantile or random draws, respectively.
+$a,\,b,\,y,\,n$|In the update function, $a,b$ are prior beta shapes, $y$ is the observed pass count and $n$ is the total number of trials.
+>Read the bar at two. Its height is the probability of exactly two passes.
+>For at least two, include that bar and every bar to its right.
+>The excluded counts are 0 and 1. Subtract their combined probability from one to obtain 0.624.
+
+# L03A|Reverse the conditioning|graduates|Which group goes in the denominator?|Counts of graduates by income quartile are 11, 19, 31 and 53. The last quartile accounts for 53 of 114 graduates.
+$H_i$|Income quartile $i$ is one of four disjoint groups, ordered from lowest to highest. Each initially has probability 0.25.
+$E$|The event $E$ means that a respondent has a college degree. Its complement is having no degree.
+$\Pr(E\mid H_i)$|Read the bar as “given”. Restrict the denominator to quartile $i$, then count graduates.
+$\Pr(H_i\mid E)$|Restrict the denominator to graduates. The numerator still counts people satisfying both conditions.
+>Imagine 100 people per quartile. Multiplying each graduation rate by 100 gives the four bar heights.
+>Among the 100 people in the top quartile, 53 have degrees. Across all quartiles, 114 people have degrees.
+>Among graduates the top quartile accounts for $53/114\approx46.5\%$. The numerator stays the same.
+
+# L03B|Quantiles locate probability mass|quantile|Where does the CDF cross one half?|The binomial CDF rises from 0.376 at one to 0.678 at two. Its lower median is two.
+$Y,\,y,\,p(y)$|The number of passes is $Y$. For a possible count $y$, the mass $p(y)$ is the probability of exactly $y$ passes.
+$F(y),\,q_p$|The cumulative distribution function adds mass through $y$. The quantile at level $p$ is the first value where that total reaches or exceeds $p$.
+$\mathbb E[Y],\,\mathrm{Var}(Y)$|The mean is the probability-weighted average. Variance is the mean squared distance from that average.
+$p_{ij}$|For two binary outcomes the first subscript gives the first outcome and the second gives the second. Each entry is a joint probability.
+>For ten trials with pass probability 0.2, start at cumulative probability 0.5.
+>At one pass the cumulative probability is only 0.376. At two it reaches 0.678.
+>The first count to reach or exceed one half is two. A jump can skip 0.5 entirely.
+
+# L03C|Can one observation change the next prediction?|defect|How does one defect change the batch odds?|After one defect the high-rate batch has posterior probability 0.9, up from 0.5.
+$Y_i,\,y_i,\,s$|The indicator $Y_i$ is 1 for a defect and 0 otherwise. The data are the observed values $y_i$ and $s$ is their sum over $n$ items.
+$\pi(i)$|A permutation rearranges the positions. Exchangeability means that any such reordering leaves the joint probability unchanged.
+$\theta,\,G$|The shared defect probability is $\theta$. The distribution $G$ assigns weights to its possible values.
+$i.i.d.$|Independent and identically distributed. Here this assumption holds once we condition on the batch rate.
+>Give the low-rate and high-rate batches equal prior probability. Their defect rates are 0.1 and 0.9.
+>After one defect the two joint weights are 0.05 and 0.45. Divide by their sum, 0.50.
+>Average the two rates using the new weights. The next defect probability is $0.1^2+0.9^2=0.82$.
+
+# L04A|A posterior for the survey|happiness|What does the shaded area tell us?|The central 95 percent of the Beta(119,12) posterior falls between 0.854 and 0.951.
+$Y_i,\,y,\,n$|An indicator records whether respondent $i$ reports being generally happy. The sum of the indicators gives $y=118$ out of $n=129$.
+$\theta,\,L(\theta)$|The unknown population proportion is $\theta$. The likelihood measures how well each proposed proportion explains the survey.
+$a,\,b$|The two positive beta shapes are also written $\alpha,\beta$ in the notes. A uniform prior sets both to one.
+$\pi(\theta),\,\propto$|The prior density is $\pi(\theta)$. Proportionality omits a multiplying constant that stays fixed as $\theta$ changes.
+>Divide 118 by 129 to get the observed proportion, about 0.915.
+>Add the uniform prior shapes to the yes and no counts. The posterior mean is $119/131\approx0.908$.
+>Leave 2.5% of the posterior area in each tail. The remaining 95% runs from 0.854 to 0.951.
+
+# L04B|Predicting another count|four-trials|What can happen in four new trials?|The predictive probabilities for zero and one pass are both about 0.363. Four passes have probability 0.011.
+$\theta,\,a',\,b'$|After two passes and eight failures the pass probability has posterior beta shapes $a'=3$ and $b'=9$ under a uniform prior.
+$\tilde Y,\,m,\,k$|A tilde marks a future count. In $m$ new trials, $k$ can be any count from zero through $m$.
+$B(a,b)$|The beta function integrates $t^{a-1}(1-t)^{b-1}$ over the unit interval. It normalizes the beta density.
+CDF and HPD|The cumulative distribution function adds probability from the left. A highest posterior density region includes the densest values first.
+>Use the posterior from two passes in ten trials. Imagine four more trials with the same unknown pass probability.
+>For each possible count, average its binomial probability over the posterior.
+>The expected count is one. Zero passes and one pass each have probability about 0.363.
+
+# L04C|The gamma update|exposure|How do unequal windows change a rate?|The prior Gamma(2,1) curve becomes a narrower Gamma(11,5) curve after nine arrivals in four hours.
+$y_i,\,t_i,\,\theta$|During interval $i$ we observe $y_i$ events in $t_i$ time units. At rate $\theta$ the expected count is $t_i\theta$.
+$a,\,b$|A gamma distribution has shape $a$, rate $b$, mean $a/b$ and variance $a/b^2$. Scale is the reciprocal of rate.
+$\phi,\,t(y),\,h(y),\,A(\phi)$|In the exponential family, the natural parameter multiplies a data summary. The base factor depends only on the data. The log normalizer fixes the total mass.
+$n_0,\,t_0$|The conjugate prior contributes an effective sample size and an initial average of the sufficient statistic.
+>Combine three arrivals in one hour with six in three hours. The totals are nine arrivals and four hours.
+>Add nine to the prior shape 2 and four to the prior rate 1. The posterior is Gamma(11, 5).
+>The mean rate is $11/5=2.2$ per hour. A two-hour window has an expected count of 4.4.
+
+# L05A|Why does accuracy improve slowly?|mcse|How many independent draws buy more precision?|For a probability of one half, increasing the sample from 2,500 to 10,000 halves the standard error.
+$\theta_1,\,\theta_2$|The two mean birth counts correspond to women without and with a bachelor’s degree, respectively. The observations together are $y$.
+$S,\,\theta^{(s)}$|Use $S$ posterior draws. Parentheses in the superscript label draw $s$. A pair of rates belongs to one joint draw.
+$g,\,I^{(s)}$|A function $g$ turns a draw into the quantity of interest. An indicator equals one when its condition holds and zero otherwise.
+$s_g,\,\mathrm{MCSE}$|The sample standard deviation of transformed draws is $s_g$. Monte Carlo standard error measures the simulation variability of their average.
+>For an event with probability one half, each indicator has standard deviation 0.5.
+>Divide 0.5 by the square root of the draw count. At 2,500 independent draws the standard error is 0.010.
+>Moving to 10,000 draws doubles the denominator and halves the error to 0.005.
+
+# L05B|Why did 97% become about 48%?|pairs|Why do individual counts reverse the order?|In 10,000 simulations the first group has the higher rate about 97 percent of the time but the higher count about 48 percent of the time.
+$\theta_1,\,\theta_2$|Group 1 comprises women without a bachelor’s degree and group 2 those with one. Each rate is a mean count for its group.
+$\tilde Y_j,\,D$|For group $j$, simulate a new Poisson count at its sampled rate. The difference $D$ subtracts the group 2 count from group 1.
+$T(y),\,s^2,\,\bar y$|A discrepancy statistic summarizes the data. Here the sample variance divided by the sample mean measures dispersion when the mean is positive.
+$y^{\mathrm{rep}}$|A replicated dataset is simulated at the original sample size and exposure. Compare its features with the observed ones.
+>Pair 10,000 independent draws from the two rate posteriors. The first rate is larger in about 97% of pairs.
+>At each pair of rates draw two new Poisson counts. Equal counts now occur in about 21.5% of pairs.
+>Only about 48.3% of the new count differences are positive. Individual outcomes vary even at fixed rates.
+
+# L06A|A grid as a benchmark|grid|Where is most posterior density concentrated?|Joint density contours for the nine midge measurements surround a mean near 1.80 and precision near 55.
+$y_i,\,n,\,\bar y$|There are $n=9$ midge measurements. The value $y_i$ is one measurement and the bar marks their average.
+$\theta,\,\sigma^2$|The population mean is $\theta$. The observation variance $\sigma^2$ measures spread around the mean.
+$\lambda=\tilde\sigma^2$|The precision is the reciprocal of variance. The notes use a tilde for precision. We use the shorter symbol $\lambda$.
+$w(\theta,\lambda)$|A weight measures relative posterior density at a grid point. Equal-area cells let us normalize by the sum of weights.
+>Each point on the grid proposes a mean and a precision. The dashed line marks the sample mean.
+>Multiply the two prior densities by the likelihood. Points on the same contour have equal posterior density.
+>To describe the mean alone, add the weights over all precision values at each mean on a uniform grid.
+
+# L06B|The precision update is gamma|precision|Why does moving the mean change precision?|The conditional density shifts towards smaller precision when the proposed mean moves from 1.80 to 1.95.
+$y_i,\,\bar y,\,n$|The nine midge measurements sum to 16.24. The sample mean is the total divided by $n=9$.
+$\theta,\,\lambda$|The unknown mean is $\theta$. The precision $\lambda=1/\sigma^2$ is written $\tilde\sigma^2$ in the notes.
+$m_0,\,v_0$|The prior mean $m_0=\mu_0=1.9$ and prior variance $v_0=\tau_0^2=0.95^2$ describe uncertainty about $\theta$.
+$m,\,v$|The conditional normal update has mean $m$ and variance $v$. Its standard deviation is $\sqrt v$.
+>Hold the proposed mean at 1.80. The nine squared deviations sum to 0.1352.
+>The gamma shape is 5. Its rate is $0.005+0.1352/2=0.0726$, giving mean precision about 68.87.
+>At 1.95 the deviations grow. The rate increases and the distribution shifts towards lower precision.
+
+# L06C|One sweep of the sampler|sweep|How does a Gibbs sweep move?|Three pairs of horizontal and vertical updates move from an initial mean of 1.65 and precision 100 into the main posterior region.
+$\theta,\,\lambda$|The midge population mean is $\theta$. Precision is $\lambda=1/\sigma^2$, called $\tilde\sigma^2$ in the notes and tau in the R loop.
+$s,\,s-1$|The superscript in parentheses labels a sweep. The preceding sweep supplies its starting precision.
+$p(\theta\mid\lambda,y)$|A full conditional describes one parameter given the current value of the other parameter and all observed measurements $y$.
+$p(\theta,\lambda\mid y)$|This joint density describes plausible pairs. Its contours connect points with the same density.
+>Start at mean 1.65 and precision 100. Follow the first horizontal segment.
+>Only the mean changes. For the vertical move, hold that new mean fixed and sample a precision.
+>Record the pair at the end of the vertical segment. Three pairs of moves give three completed sweeps.
+
+# L07A|Work out the benchmark first|gamma-tail|Which part of the posterior is below 2.8?|The area below a rate of 2.8 under the Gamma(15,6) posterior is about 0.703.
+$y_i,\,n,\,\theta$|The observed count in interval $i$ is $y_i$. All $n=5$ intervals have the same length and common expected count $\theta$.
+$a,\,b$|The gamma prior uses shape $a=2$ and rate $b=1$. The R and JAGS calculations both use rate.
+JAGS and BUGS|Just Another Gibbs Sampler uses the Bayesian inference Using Gibbs Sampling model language. A stochastic node has a distribution.
+future|This unobserved node is the next count. Each simulated rate supplies the mean of a new Poisson draw.
+>Five intervals contain 13 events. Add 13 to shape 2 and five to rate 1.
+>The resulting Gamma(15, 6) density has mean 2.5. Locate 2.8 on the horizontal axis.
+>The shaded area is about 0.703. Compare the fraction of sampled rates below 2.8 with this value.
+
+# L07B|Rate or observation?|jags-spread|Which column describes the next count?|The rate and count have the same mean but standard deviations of 0.645 and 1.708.
+$\theta,\,y$|The data $y$ contain 13 events over five intervals. With a Gamma(2, 1) prior the rate $\theta$ has posterior Gamma(15, 6).
+$\tilde Y$|The future count has a Poisson distribution given the rate. The monitored column future contains these draws.
+$S,\,\hat p$|For $S$ retained draws, the estimated probability is the fraction whose sampled rate falls below 2.8.
+ESS and MCSE|Effective sample size adjusts the draw count for dependence. Monte Carlo standard error quantifies uncertainty in a simulation estimate.
+>First check that the simulated means of the rate and the future count are both close to 2.5.
+>The variance of the rate is $15/36$. A future count adds Poisson variation with average 2.5.
+>Take square roots. The column with standard deviation near 1.71 represents the future count.
+
+# L08A|Effective sample size|ess|How many draws are informative about the mean?|With 3,800 draws the approximate effective size drops from 1,267 to 200 as lag-one correlation rises from 0.5 to 0.9.
+$\delta,\,w_k,\,\phi_k$|The component label is $\delta$. Component $k$ has weight $w_k$ and normal density $\phi_k$ with variance $1/3$.
+$\theta,\,\mu_k$|A draw from the mixture is $\theta$. Its conditional mean $\mu_k$ is −3, 0 or 3 according to the selected component.
+$\rho,\,\rho_k$|In a stationary first-order autoregressive process, $\rho$ is the lag-one correlation. The correlation $k$ steps apart is $\rho^k$.
+$S,\,S_{\rm eff}$|The retained draw count is $S$. Effective sample size (ESS) gives the number of independent draws with comparable precision for a given average.
+>Hold the number of retained draws at 3,800. Assume lag correlations follow the first-order autoregressive model.
+>At correlation 0.5, divide by $(1+0.5)/(1-0.5)=3$. The mean has the precision of about 1,267 independent draws.
+>At 0.9 the divisor grows to 19. The same run now gives about 200 effective draws for the mean.
+
+# L08B|What does a scale diagnostic compare?|occupancy|Can the pooled fraction hide a problem?|Two equally long chains spend 85 and 5 percent of their draws in the left component. Pooling gives the target 45 percent.
+$W,\,B$|For equal-length chains, $W$ averages within-chain variances. $B$ is the chain length times the variance of the chain means.
+$\widehat R$|The classical scale diagnostic divides the pooled variance estimate by $W$ and takes a square root. It compares spread across and within chains.
+$\theta^{(s)},\,I_s$|The draw at iteration $s$ is $\theta^{(s)}$. The indicator $I_s$ is one when the draw exceeds the chosen cutoff and zero otherwise.
+ESS and MCSE|Compute effective sample size for the quantity being averaged. Its Monte Carlo standard error describes simulation uncertainty.
+>Count how often each chain visits the left component. The two fractions are 0.85 and 0.05.
+>Since the chains have equal lengths, pooling gives their average, 0.45. That matches the dashed target line.
+>The separate bars reveal the disagreement. Check transitions and initial states before combining draws.
+
+# L09A|Read a covariance matrix|scores|Which pairs of scores occur together?|The tilted density ellipses centre on 48 and 54. The dashed conditional mean line slopes upwards.
+$Y,\,y,\,p$|A random vector $Y$ holds $p$ measurements on one person. The observed vector is $y$. Here there are two scores.
+$\mu,\,\Sigma$|The mean vector locates the centre. The covariance matrix gives marginal variances on the diagonal and covariances elsewhere.
+$\Sigma^{-1},\,I,\,{}^\top$|The inverse covariance is the precision matrix. The identity matrix leaves a vector unchanged. A transpose swaps rows and columns.
+$d^2,\,\det(\Sigma)$|Squared Mahalanobis distance weights displacement by precision. The determinant controls the volume factor in the Gaussian density.
+>Find the centre at scores 48 and 54. Each blue ellipse connects points of equal density.
+>The covariance is positive, so larger first scores tend to occur with larger second scores.
+>Read the dashed line vertically at a fixed first score. It gives the conditional mean of the second score.
+
+# L09B|Prediction for a first score of 60|conditional|How much does the first score tell us?|Conditioning on a first score of 60 shifts the second mean from 54 to 60.33 and lowers the standard deviation to 13.78.
+$Y_1,\,Y_2,\,y_1$|The first and second scores belong to one person. The observed first score is $y_1=60$.
+$\mu_j,\,\Sigma_{ij}$|The mean of score $j$ is $\mu_j$. Entry $(i,j)$ gives the covariance between scores $i$ and $j$.
+$\sigma_j,\,\rho$|The standard deviation is $\sigma_j=\sqrt{\Sigma_{jj}}$. Correlation divides covariance by the product of the two standard deviations.
+$N(m,v)$|Throughout this calculation the two arguments are mean and variance. The standard deviation is $\sqrt v$.
+>The dashed curve gives the second score before we know the first. Its mean is 54.
+>The first score is 12 above its mean. Multiply 12 by $95/180$ and add 54 to obtain 60.33.
+>The remaining variance is $240-95^2/180$. Its square root, 13.78, measures the spread of the solid curve.
+
+# L09C|Impute a missing measurement|impute|Why draw several values for one missing score?|Eighteen possible second scores vary around 60.33 even with the first score and model parameters fixed.
+$y_i,\,\bar y,\,n$|Each of the $n$ rows is a vector of scores. Average each column to obtain the vector $\bar y$.
+$\theta,\,\Sigma$|The unknown population mean vector and observation covariance matrix determine the sampling distribution of a row.
+$\mu_0,\,\Lambda_0,\,\Lambda_n$|The mean vector has prior centre $\mu_0$ and prior covariance $\Lambda_0$. Its conditional posterior covariance is $\Lambda_n$.
+$\mathrm{IW}(\nu_0,S_0)$|The inverse-Wishart prior for the covariance has degrees of freedom $\nu_0$ and scale matrix $S_0$. The data add residual scatter.
+>Fix the population parameters at the two-score example values. For a first score of 60 the conditional mean is 60.33.
+>Draw 18 possible second scores from the same conditional distribution. Each dot completes the same row once.
+>The dashed line always imputes 60.33. Drawing parameters as well would propagate uncertainty about the fitted model.
+
+# L10A|Shrinkage along a single direction|ridge|When is the fitted slope cut in half?|The ridge slope decreases from two at penalty zero to one at penalty ten.
+$X,\,y,\,\beta$|Rows of the design matrix contain predictor values. The response vector is $y$. The slope vector is $\beta$, with any intercept handled separately.
+$\epsilon,\,\sigma^2,\,\tau^2$|The error vector contains observation noise with variance $\sigma^2$ per row. Each slope has prior variance $\tau^2$.
+$\|b\|^2,\,\lambda$|The squared length sums squared entries of a candidate slope vector $b$. Ridge multiplies this by the penalty $\lambda=\sigma^2/\tau^2$.
+OLS and MAP|Ordinary least squares minimizes squared residuals. A maximum a posteriori estimate maximizes posterior density.
+>For one orthogonal predictor, the sum of squared predictor values is 10 and the unpenalized slope is 2.
+>Add the penalty to the denominator. The fitted slope becomes $20/(10+\lambda)$.
+>At penalty 10 the denominator doubles and the slope falls to one. Larger penalties pull it closer to zero.
+
+# L10B|What belongs in a prediction interval?|intervals|Which interval should we report?|Both intervals centre on 12. The conditional mean runs from 9.06 to 14.94 and the new response from 7.10 to 16.90.
+$X,\,y,\,x_*$|The training data consist of predictor matrix $X$ and responses $y$. A new predictor vector has a star.
+$\beta,\,m,\,V$|The regression coefficients have a Gaussian posterior with mean vector $m$ and covariance matrix $V$.
+$\sigma^2,\,\tau^2$|Each observation has independent noise variance $\sigma^2$. Each coefficient has independent prior variance $\tau^2$.
+$\tilde y,\,x_*^\top\beta$|The second expression is the conditional mean at the new input. The future response adds a new observation error.
+>The fitted mean is 12 with posterior standard deviation 1.5. Under a Gaussian model its central 95% interval uses $12\pm1.96(1.5)$.
+>A new response also has noise with standard deviation 2. Add variances to get $1.5^2+2^2=6.25$.
+>The wider interval uses $12\pm1.96(2.5)$. Choose it for an individual outcome.
+
+# L11A|What does mean field discard?|contrast|How can correct marginals give a wrong interval?|For two standard normal marginals the difference has variance 0.4 with correlation 0.8 and variance 2 under independence.
+$p(\theta\mid y),\,q_\lambda$|The posterior for unknown parameters given data $y$ is our target. Adjustable parameters $\lambda$ determine a candidate density $q$ from a family $\mathcal Q$.
+$\mathrm{KL}(q\,\|\,p)$|Kullback–Leibler divergence averages the log ratio of candidate to target under the candidate. Its order matters.
+$p(y,\theta),\,p(y)$|The joint density combines prior and likelihood. Integrating out the parameters gives the evidence for the observed data.
+ELBO|The evidence lower bound is the average log joint density minus the average log candidate density, both under $q$.
+>Start with two jointly normal coefficients. Each has mean zero and variance one. Their correlation is 0.8.
+>Subtracting them cancels some shared variation. The variance of the difference is $1+1-2(0.8)=0.4$.
+>Keep both marginal distributions and set the covariance to zero. The variance becomes 2, widening the dashed curve.
+
+# L11B|One noisy observation|gp|How far does a single measurement reach?|The latent mean peaks at 1.6 at input zero and falls to 0.970 at one. The uncertainty band grows away from zero.
+$X,\,y,\,f(x)$|The training inputs form $X$. The observed vector $y$ contains the latent function values plus independent noise of variance $\sigma^2$.
+$m(X),\,K,\,k(x,x')$|The mean function supplies prior averages. Each entry of the covariance matrix $K$ evaluates the kernel at two inputs.
+$\alpha,\,\ell,\,k_*$|Amplitude sets the prior standard deviation and length scale controls the reach of dependence. The vector $k_*$ links the training inputs to a new input $x_*$.
+$A,\,m_*,\,v_*$|Adding noise to the diagonal gives $A=K+\sigma^2 I$. The conditional mean and variance of the latent function are $m_*$ and $v_*$.
+>Observe 2 at input zero. With unit prior variance and noise variance 0.25 the posterior mean there is $2/1.25=1.6$.
+>At input one the covariance is $e^{-1/2}$. Multiplying by 1.6 gives a posterior mean near 0.970.
+>The shaded band covers the latent signal pointwise. For a new measurement, add 0.25 to the latent variance first.

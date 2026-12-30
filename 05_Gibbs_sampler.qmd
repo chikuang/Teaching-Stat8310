@@ -301,6 +301,10 @@ p_joint + p_theta + p_prec
 -   This motivates **Markov chain Monte Carlo methods**, such as the **Gibbs sampler**, which we introduce soon.
 :::
 
+**Where is most posterior density concentrated?** For the midge data, precision is $\lambda=\tilde\sigma^2=1/\sigma^2$. Each point on the grid proposes a mean and a precision. The dashed line marks the sample mean. Multiply the two prior densities by the likelihood. Points on the same contour have equal posterior density.
+
+![To describe the mean alone, add the weights over all precision values at each mean on a uniform grid.](lectures/figures/grid.png){#fig-read-grid width="78%" fig-alt="Joint density contours for the nine midge measurements surround a mean near 1.80 and precision near 55."}
+
 ## Sampling from the Conditional Distribution
 
 Suppose, for the moment, that the value of $\theta$ were known. The conditional distribution of $\tilde{\sigma}^2$ given $\theta$ and $\{y_1,\ldots,y_n\}$ satisfies $$
@@ -362,6 +366,10 @@ $$ is the unbiased estimator of $\sigma^2$ when $\theta$ is known.
 
 This result shows that we can easily sample from $p(\sigma^2 \mid \theta, y_1,\ldots,y_n)$.\
 Similarly, as shown earlier, we can sample from $p(\theta \mid \sigma^2, y_1,\ldots,y_n)$. But so far, we have not shown how to sample from the joint posterior distribution of $(\theta, \sigma^2)$, which is our ultimate goal, i.e., sampling from $p(\theta,\sigma^2 \mid  y_1,\ldots,y_n)$.
+
+**Why does moving the mean change precision?** The midge model uses a gamma prior with shape 0.5 and rate 0.005 for precision. Hold the proposed mean at 1.80. The nine squared deviations sum to 0.1352. The gamma shape is 5. Its rate is $0.005+0.1352/2=0.0726$, giving mean precision about 68.87.
+
+![At 1.95 the deviations grow. The rate increases and the distribution shifts towards lower precision.](lectures/figures/precision.png){#fig-read-precision width="78%" fig-alt="The conditional density shifts towards smaller precision when the proposed mean moves from 1.80 to 1.95."}
 
 ### Motivation for Gibbs sampling
 
@@ -437,6 +445,10 @@ It generates a *dependent* sequence of parameter values $$
 \bigl\{ \phi^{(1)}, \phi^{(2)}, \ldots, \phi^{(S)} \bigr\}.
 $$
 :::
+
+**How does a Gibbs sweep move?** Follow the orange path on the contours of the joint posterior for the midge data. Start at mean 1.65 and precision 100. Follow the first horizontal segment. Only the mean changes. For the vertical move, hold that new mean fixed and sample a precision.
+
+![Record the pair at the end of the vertical segment. Three pairs of moves give three completed sweeps.](lectures/figures/sweep.png){#fig-read-sweep width="78%" fig-alt="Three pairs of horizontal and vertical updates move from an initial mean of 1.65 and precision 100 into the main posterior region."}
 
 Below we give R code for implementing this Gibbs sampling scheme for the normal model with a semi-conjugate prior distribution.
 

@@ -353,16 +353,20 @@ sum_y
 Under the Poisson–Gamma model, the posterior distribution is available analytically:
 
 $$
-\theta \mid y \sim \text{Gamma}!\left(a+\sum_{i=1}^n y_i,; b+n\right).
+\theta \mid y \sim \text{Gamma}\!\left(a+\sum_{i=1}^n y_i,\; b+n\right).
 $$
 
 So in this example,
 
 $$
-\theta \mid y \sim \text{Gamma}(2+13,;1+5)=\text{Gamma}(15,6).
+\theta \mid y \sim \text{Gamma}(2+13,\;1+5)=\text{Gamma}(15,6).
 $$
 
 This makes the example useful because we can compare the JAGS output to the exact answer.
+
+**Which part of the posterior is below 2.8?** Five intervals contain 13 events. Add 13 to shape 2 and five to rate 1. The resulting Gamma(15, 6) density has mean 2.5. Locate 2.8 on the horizontal axis.
+
+![The shaded area is about 0.703. Compare the fraction of sampled rates below 2.8 with this value.](lectures/figures/gamma-tail.png){#fig-read-gamma-tail width="78%" fig-alt="The area below a rate of 2.8 under the Gamma(15,6) posterior is about 0.703."}
 
 **Step 1: write the JAGS model**
 
@@ -737,6 +741,10 @@ ggplot(pred_df, aes(x = y_tilde)) +
   theme_minimal()
 ```
 :::
+
+**Which column describes the next count?** For the five observed counts, the posterior rate distribution is $\mathrm{Gamma}(15,6)$. First check that the simulated means of the rate and the future count are both close to 2.5. The variance of the rate is $15/36$. A future count adds Poisson variation with average 2.5.
+
+![Take square roots. The column with standard deviation near 1.71 represents the future count.](lectures/figures/jags-spread.png){#fig-read-jags-spread width="78%" fig-alt="The rate and count have the same mean but standard deviations of 0.645 and 1.708."}
 
 ## Summary and Take home message
 

@@ -99,6 +99,10 @@ You can perform operations on vectors:
 x * 2
 ```
 
+**Which intervals pass the test?** Take the vector `y <- c(3, 2, 4, 1, 3)` and evaluate `y >= 3`. Read the position along the bottom and the count up the side. Position three has four events. Compare each bar with the line at three. A count exactly on the line also passes.
+
+![Positions 1, 3 and 5 pass. Averaging the five logical results gives $3/5=0.60$.](lectures/figures/counts.png){#fig-read-counts width="78%" fig-alt="The counts at positions 1, 3 and 5 reach the cutoff of three events."}
+
 ## Data Sets
 
 Data frames are used for storing data tables. Create a data frame:
@@ -107,6 +111,14 @@ Data frames are used for storing data tables. Create a data frame:
 df <- data.frame(Name = c("Alice", "Bob"), Score = c(90, 85))
 df
 ```
+
+### Reading a binomial tail in R
+
+Let $Y$ count passes in ten independent trials, each with probability 0.2. The function `dbinom(2, 10, 0.2)` gives $\Pr(Y=2)$. The cumulative probability `pbinom(1, 10, 0.2)` gives $\Pr(Y\leq 1)$.
+
+**Which bars count towards the tail?** Read the bar at two. Its height is the probability of exactly two passes. For at least two, include that bar and every bar to its right.
+
+![The excluded counts are 0 and 1. Subtract their combined probability from one to obtain 0.624.](lectures/figures/tail.png){#fig-read-tail width="78%" fig-alt="The bar at two carries probability 0.302. The bars at two and above carry 0.624 in total."}
 
 You can import data from files using `read.csv()` or `read.table()`.
 

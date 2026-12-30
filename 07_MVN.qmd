@@ -417,6 +417,10 @@ ggplot(df_rho, aes(x = x, y = y)) +
 
 :::
 
+**Which pairs of scores occur together?** Use the simulated example with means 48 and 54, variances 180 and 240, and covariance 95. Find the centre at scores 48 and 54. Each blue ellipse connects points of equal density. The covariance is positive, so larger first scores tend to occur with larger second scores.
+
+![Read the dashed line vertically at a fixed first score. It gives the conditional mean of the second score.](lectures/figures/scores.png){#fig-read-scores width="78%" fig-alt="The tilted density ellipses centre on 48 and 54. The dashed conditional mean line slopes upwards."}
+
 ## Marginal distributions
 
 One of the most important properties of the multivariate Gaussian distribution is that **all marginal distributions are Gaussian**.
@@ -595,6 +599,10 @@ ggplot(cond_df, aes(x = y2, y = cond_mean)) +
   ) +
   theme_classic()
 ```
+
+**How much does the first score tell us?** Return to the simulated scores and suppose the first score is 60. The dashed curve gives the second score before we know the first. Its mean is 54. The first score is 12 above its mean. Multiply 12 by $95/180$ and add 54 to obtain 60.33.
+
+![The remaining variance is $240-95^2/180$. Its square root, 13.78, measures the spread of the solid curve.](lectures/figures/conditional.png){#fig-read-conditional width="78%" fig-alt="Conditioning on a first score of 60 shifts the second mean from 54 to 60.33 and lowers the standard deviation to 13.78."}
 
 ## Why this matters for Bayesian data analysis
 
@@ -899,6 +907,10 @@ This is attractive because:
 Missing data can often be treated as additional unknown quantities rather than nuisances to be discarded.
 
 :::
+
+**Why draw several values for one missing score?** Fix the population parameters at the two-score example values. For a first score of 60 the conditional mean is 60.33. Draw 18 possible second scores from the same conditional distribution. Each dot completes the same row once.
+
+![The dashed line always imputes 60.33. Drawing parameters as well would propagate uncertainty about the fitted model.](lectures/figures/impute.png){#fig-read-impute width="78%" fig-alt="Eighteen possible second scores vary around 60.33 even with the first score and model parameters fixed."}
 
 ## Why this chapter matters for the rest of the course
 

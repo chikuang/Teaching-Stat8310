@@ -414,6 +414,10 @@ There are much more about the MC method\*\*
 You may refer to my notes in Chapter 4 in the [Computational Methods in Statistics Course](https://chikuang.github.io/course/stat8670/04-monte-carlo.html#other-methods).
 :::
 
+**How many independent draws buy more precision?** The Monte Carlo standard error of an independent sample average is the standard deviation of one draw divided by $\sqrt{S}$, where $S$ is the number of draws. For an event with probability one half, each indicator has standard deviation 0.5. Divide 0.5 by the square root of the draw count. At 2,500 independent draws the standard error is 0.010.
+
+![Moving to 10,000 draws doubles the denominator and halves the error to 0.005.](lectures/figures/mcse.png){#fig-read-mcse width="78%" fig-alt="For a probability of one half, increasing the sample from 2,500 to 10,000 halves the standard error."}
+
 ### MC for predictive distribution and Sampling from it
 
 As discussed earlier, the **predictive distribution** of a future random variable $\tilde Y$ is the probability distribution that reflects uncertainty about $\tilde Y$ after accounting for both:
@@ -513,6 +517,10 @@ Using Monte Carlo samples $\{\tilde Y_1^{(s)}, \tilde Y_2^{(s)}\}$, we can appro
 $$
 
 :::
+
+**Why do individual counts reverse the order?** Use the $\mathrm{Gamma}(2,1)$ prior for each group in the preceding example. Pair 10,000 independent draws from the two rate posteriors. The first rate is larger in about 97% of pairs. At each pair of rates draw two new Poisson counts. Equal counts now occur in about 21.5% of pairs.
+
+![Only about 48.3% of the new count differences are positive. Individual outcomes vary even at fixed rates.](lectures/figures/pairs.png){#fig-read-pairs width="78%" fig-alt="In 10,000 simulations the first group has the higher rate about 97 percent of the time but the higher count about 48 percent of the time."}
 
 More generally, MC samples from the posterior predictive distribution allow us to approximate:
 

@@ -146,7 +146,7 @@ $$
 Conditional on $\delta$, the variable $\theta$ follows a normal distribution:
 
 $$
-\theta \mid \delta \sim \text{Normal}(\mu_\delta,\sigma_\delta).
+\theta \mid \delta \sim \text{Normal}(\mu_\delta,\sigma_\delta^2).
 $$
 
 The parameters are
@@ -342,7 +342,7 @@ $$
 The full conditional distribution of $\theta$ is already known:
 
 $$
-\theta \mid \delta \sim \text{Normal}(\mu_\delta,\sigma_\delta).
+\theta \mid \delta \sim \text{Normal}(\mu_\delta,\sigma_\delta^2).
 $$
 
 Using Bayes' rule, the full conditional distribution of $\delta$ given $\theta$ is
@@ -380,6 +380,10 @@ A long MCMC chain is not automatically a good MCMC chain.
 If the chain mixes slowly, then many consecutive draws carry nearly the same information.
 
 :::
+
+**Can the pooled fraction hide a problem?** As an illustration, suppose two runs have equal lengths. Count how often each chain visits the left component. The two fractions are 0.85 and 0.05. Since the chains have equal lengths, pooling gives their average, 0.45. That matches the dashed target line.
+
+![The separate bars reveal the disagreement. Check transitions and initial states before combining draws.](lectures/figures/occupancy.png){#fig-read-occupancy width="78%" fig-alt="Two equally long chains spend 85 and 5 percent of their draws in the left component. Pooling gives the target 45 percent."}
 
 ## Example code: MC and Gibbs sampling for the mixture model
 
@@ -543,7 +547,7 @@ How to interpret autocorrelation
 ## Autocorrelation
 
 
-If we have an independent MC sample, the autocorrelation is zero at all lags. In this case, (auto)correlation is not a problem. As a result, the `acf()` function will show a spike at lag 0 and essentially zero autocorrelation at all other lags.
+If we have an independent MC sample, the autocorrelation is zero at all positive lags. In this case, (auto)correlation is not a problem. As a result, the `acf()` function will show a spike at lag 0 and essentially zero autocorrelation at all other lags.
 
 ``` {r acf indpendent}
 set.seed(8310)
@@ -668,6 +672,10 @@ What we hope to see:
 What would be concerning:
 
 -   a very small effective sample size, indicating that the chain is highly inefficient.
+
+**How many draws are informative about the mean?** For a stationary first-order autoregressive process with lag-one correlation $\rho$, the effective sample size for a mean is approximately $S(1-\rho)/(1+\rho)$. Hold the number of retained draws at 3,800. Assume lag correlations follow the first-order autoregressive model. At correlation 0.5, divide by $(1+0.5)/(1-0.5)=3$. The mean has the precision of about 1,267 independent draws.
+
+![At 0.9 the divisor grows to 19. The same run now gives about 200 effective draws for the mean.](lectures/figures/ess.png){#fig-read-ess width="78%" fig-alt="With 3,800 draws the approximate effective size drops from 1,267 to 200 as lag-one correlation rises from 0.5 to 0.9."}
 
 ::: {#exm-mcmc-diagnostics}
 

@@ -179,6 +179,10 @@ A Gaussian prior on coefficients corresponds to **ridge-type shrinkage**.
 
 So a prior is not only a statement about beliefs. It is also a way to control model complexity.
 
+**When is the fitted slope cut in half?** Here $\lambda$ is the ridge penalty. For one orthogonal predictor, the sum of squared predictor values is 10 and the unpenalized slope is 2. Add the penalty to the denominator. The fitted slope becomes $20/(10+\lambda)$.
+
+![At penalty 10 the denominator doubles and the slope falls to one. Larger penalties pull it closer to zero.](lectures/figures/ridge.png){#fig-read-ridge width="78%" fig-alt="The ridge slope decreases from two at penalty zero to one at penalty ten."}
+
 ### Bayesian interpretation of the lasso
 
 The lasso solves
@@ -320,6 +324,10 @@ Machine learning models often emphasize accurate prediction.
 
 Bayesian models emphasize **accurate prediction with calibrated uncertainty**.
 :::
+
+**Which interval should we report?** The fitted mean is 12 with posterior standard deviation 1.5. Under a Gaussian model its central 95% interval uses $12\pm1.96(1.5)$. A new response also has noise with standard deviation 2. Add variances to get $1.5^2+2^2=6.25$.
+
+![The wider interval uses $12\pm1.96(2.5)$. Choose it for an individual outcome.](lectures/figures/intervals.png){#fig-read-intervals width="78%" fig-alt="Both intervals centre on 12. The conditional mean runs from 9.06 to 14.94 and the new response from 7.10 to 16.90."}
 
 ## A simple predictive simulation
 

@@ -217,11 +217,15 @@ In our example, the happiness data, the posterior distribution is $$
 \theta \mid y \sim \mathrm{Beta}(119,12).
 $$
 
-Thus, the posterior mean is $\mathbb{E}(\theta \mid y) = 0.915$, and the posterior standard deviation is $\mathrm{sd}(\theta \mid y) = 0.025$.
+The sample proportion is $118/129\approx0.915$. The posterior mean is $\mathbb{E}(\theta\mid y)=119/131\approx0.908$, and the posterior standard deviation is about $0.025$.
 
 These summaries quantify both our **best estimate** of the population proportion and our **remaining uncertainty** after observing the data.
 
 :::
+
+**What does the shaded area tell us?** Divide 118 by 129 to get the observed proportion, about 0.915. Add the uniform prior shapes to the yes and no counts. The posterior mean is $119/131\approx0.908$.
+
+![Leave 2.5% of the posterior area in each tail. The remaining 95% runs from 0.854 to 0.951.](lectures/figures/happiness.png){#fig-read-happiness width="78%" fig-alt="The central 95 percent of the Beta(119,12) posterior falls between 0.854 and 0.951."}
 
 ### Inference about exchangeable binary data
 
@@ -583,6 +587,10 @@ $$
 Thus, even when no successes have been observed, the Bayesian predictive distribution assigns a positive probability to a future success due to the prior information. This illustrates how Bayesian prediction naturally balances prior beliefs with observed data.
 
 :::
+
+**What can happen in four new trials?** Start with a uniform prior on the pass probability. Use the posterior from two passes in ten trials. Imagine four more trials with the same unknown pass probability. For each possible count, average its binomial probability over the posterior.
+
+![The expected count is one. Zero passes and one pass each have probability about 0.363.](lectures/figures/four-trials.png){#fig-read-four-trials width="78%" fig-alt="The predictive probabilities for zero and one pass are both about 0.363. Four passes have probability 0.011."}
 
 ### Confidence Regions: Bayesian v.s. Frequentist
 
@@ -1268,6 +1276,10 @@ Posterior inference for the Poisson model is therefore straightforward:
 + $\mathrm{Var}(\theta \mid y) \approx \bar{y}/n$.
 
 This conjugate structure makes the Poisson–Gamma model a convenient and interpretable starting point for Bayesian analysis of *count data.*
+
+**How do unequal windows change a rate?** Use a $\mathrm{Gamma}(2,1)$ prior in shape–rate form. Combine three arrivals in one hour with six in three hours. The totals are nine arrivals and four hours. Add nine to the prior shape 2 and four to the prior rate 1. The posterior is Gamma(11, 5).
+
+![The mean rate is $11/5=2.2$ per hour. A two-hour window has an expected count of 4.4.](lectures/figures/exposure.png){#fig-read-exposure width="78%" fig-alt="The prior Gamma(2,1) curve becomes a narrower Gamma(11,5) curve after nine arrivals in four hours."}
 
 ### Posterior predictive distribution for Poisson Model
 

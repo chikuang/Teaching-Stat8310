@@ -64,12 +64,21 @@ a vertical bar separating fields. The final page poses a question.
 
 The ordered sessions in _slides/sessions.txt determine lecture numbers.
 The filenames remain stable for bookmarked links. Each session header
-contains a title, the first shared slide heading, the second teaching
-block's first heading and two durations in minutes, separated by vertical
-bars. The first new slide is the warm-up. The remaining new slides follow
-the shared material, ending with an exit question. The agenda reserves
-seven minutes for the opening and five for the final question. Practice
-and discussion use the remaining time in the 75-minute class.
+contains a title and the first heading of each of the two teaching
+blocks, separated by vertical bars. The first new slide is the warm-up.
+The remaining new slides follow the shared material and end in a question.
+
+For each teaching or practice slide, _slides/steps.txt lists the heading,
+an optional section anchor in the notes and three steps. Use vertical bars
+between these fields. Keep headings unique across all lectures.
+
+Each entry in _slides/guides.txt supplies four definitions, the heading
+after which to place a figure, its accessible description and three
+worked steps. The figures use R and ragg in _slides/figures.R. The notes
+use the same files in lectures/figures. Keep the Quarto figure IDs in
+the form fig-read-NAME so the Notes link can open the matching figure.
+Press N for notation or G for the illustrated example on any lecture
+page. Escape closes the reference panel without changing slides.
 
 The builder writes each lecture and also combines its complete sequence
 of slides into the chapter deck after a clickable chapter index. Press O
