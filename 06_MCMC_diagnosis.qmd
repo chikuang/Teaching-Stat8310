@@ -189,6 +189,8 @@ These three modes make the example especially useful for illustrating the differ
 
 ```{r mixture}
 
+# Use ragg to draw long ggplot2 traces efficiently in the HTML book.
+if (knitr::is_html_output()) knitr::opts_chunk$set(dev = "ragg_png")
 library(ggplot2)
 library(patchwork)
 
@@ -427,21 +429,24 @@ mc_samples <- sample_mixture(1000)
 mcmc_samples <- gibbs_sampler(1000)
 
 # Plotting
-par(mfrow = c(1, 2))
-
-hist(mc_samples$theta, breaks = 30, probability = TRUE,
-     main = "MC samples of theta", xlab = expression(theta))
-curve(p[1] * dnorm(x, mean = mu[1], sd = sigma) +
-      p[2] * dnorm(x, mean = mu[2], sd = sigma) +
-      p[3] * dnorm(x, mean = mu[3], sd = sigma),
-      add = TRUE, col = "red", lwd = 2)
-
-hist(mcmc_samples$theta, breaks = 30, probability = TRUE,
-     main = "Gibbs samples of theta", xlab = expression(theta))
-curve(p[1] * dnorm(x, mean = mu[1], sd = sigma) +
-      p[2] * dnorm(x, mean = mu[2], sd = sigma) +
-      p[3] * dnorm(x, mean = mu[3], sd = sigma),
-      add = TRUE, col = "red", lwd = 2)
+samples <- data.frame(
+  value = c(mc_samples$theta, mcmc_samples$theta),
+  method = rep(c("Independent MC", "Gibbs sampler"), each = 1000)
+)
+mixture <- function(x) {
+  p[1] * dnorm(x, mu[1], sigma) + p[2] * dnorm(x, mu[2], sigma) +
+    p[3] * dnorm(x, mu[3], sigma)
+}
+ggplot(samples, aes(value)) +
+  geom_histogram(aes(y = after_stat(density), fill = "Simulated draws"),
+                 bins = 30, colour = "white") +
+  stat_function(aes(colour = "Exact mixture"), fun = mixture,
+                n = 501, linewidth = 1) +
+  facet_wrap(~ method) +
+  scale_fill_manual(values = "#80AFDC") +
+  scale_colour_manual(values = "#0039A6") +
+  labs(x = expression(theta), y = "Density", colour = NULL, fill = NULL) +
+  theme_minimal() + theme(legend.position = "top")
 ```
 
 **Why MCMC diagnostics matter**
@@ -534,7 +539,7 @@ $$
 {\frac{1}{S-1}\sum_{s=1}^{S}(\phi_s-\bar{\phi})^2}.
 $$
 
-In R, this is computed by `acf()`.
+In R, `acf(x, plot = FALSE)` returns the correlations for plotting with ggplot2.
 
 How to interpret autocorrelation
 
@@ -552,7 +557,24 @@ If we have an independent MC sample, the autocorrelation is zero at all positive
 ``` {r acf indpendent}
 set.seed(8310)
 x <- rnorm(1000)
-acf(x, main = "ACF of independent MC samples")
+# Compute correlations without drawing a base graphics plot.
+plot_acf <- function(x, title) {
+  r <- acf(x, plot = FALSE)
+  d <- data.frame(lag = as.vector(r$lag), correlation = as.vector(r$acf))
+  limit <- qnorm(0.975) / sqrt(length(x))
+  bounds <- data.frame(y = c(-limit, limit))
+  ggplot(d) +
+    geom_segment(aes(x = lag, xend = lag, y = 0, yend = correlation,
+                     colour = "Sample ACF"), linewidth = 0.8) +
+    geom_hline(data = bounds,
+               aes(yintercept = y, colour = "95% white noise limits"),
+               linetype = "dashed", linewidth = 0.7) +
+    scale_colour_manual(values = c("Sample ACF" = "#0039A6",
+                                   "95% white noise limits" = "#AC401D")) +
+    labs(x = "Lag", y = "Autocorrelation", title = title, colour = NULL) +
+    theme_minimal() + theme(legend.position = "bottom")
+}
+plot_acf(x, "Independent Monte Carlo draws")
 ```
 
 If there is an extremely high autocorrelation, as in the Gibbs sampler for the mixture distribution, then the `acf()` function will show a slow decay of autocorrelation across many lags.
@@ -566,8 +588,7 @@ for (i in 2:n) {
   x[i] <- 0.9 * x[i-1] + sqrt(1
 - 0.9^2) * rnorm(1)
 }
-acf(x, main = "ACF of highly autocorrelated samples")
-
+plot_acf(x, "Autocorrelated draws")
 ```
 
 :::
@@ -722,21 +743,26 @@ colnames(PHI) <- c("theta", "sigma2_inv")
 ```
 
 ```{r}
-par(mfrow = c(2, 2))
+#| fig-width: 9
+#| fig-height: 7
+trace_panel <- function(x, title) {
+  df <- data.frame(iteration = seq_along(x), draw = x)
+  ggplot(df, aes(iteration, draw)) +
+    geom_line(aes(colour = "Gibbs draws"), linewidth = 0.4) +
+    scale_colour_manual(values = "#0039A6") +
+    labs(x = "Iteration", y = title, colour = NULL) +
+    theme_minimal()
+}
+mu_draws <- PHI[, "theta"]
+prec_draws <- PHI[, "sigma2_inv"]
+panels <- (trace_panel(mu_draws, "Mean") |
+           trace_panel(prec_draws, "Precision")) /
+          (plot_acf(mu_draws, "Mean") | plot_acf(prec_draws, "Precision"))
+(panels + plot_layout(guides = "collect")) &
+  theme(legend.position = "bottom")
 
-plot(PHI[, "theta"], type = "l",
-     main = expression("Traceplot of " * theta),
-     xlab = "Iteration", ylab = expression(theta))
-
-plot(PHI[, "sigma2_inv"], type = "l",
-     main = expression("Traceplot of " * tilde(sigma)^2),
-     xlab = "Iteration", ylab = expression(tilde(sigma)^2))
-
-acf(PHI[, "theta"], main = expression("ACF of " * theta))
-acf(PHI[, "sigma2_inv"], main = expression("ACF of " * tilde(sigma)^2))
-
-coda::effectiveSize(PHI[, "theta"])
-coda::effectiveSize(PHI[, "sigma2_inv"])
+coda::effectiveSize(mu_draws)
+coda::effectiveSize(prec_draws)
 ```
 
 :::
@@ -807,6 +833,8 @@ The goal is to generate posterior samples of $\mu$, $\tau$, and $\sigma$, and th
 ```{r}
 library(rjags)
 library(coda)
+library(ggplot2)
+library(patchwork)
 
 set.seed(8310)
 
@@ -843,9 +871,14 @@ cat(model_string)
 We use three chains with dispersed starting values.
 
 ```{r}
-inits1 <- list(mu = 0,  tau = 1)
-inits2 <- list(mu = 5,  tau = 0.5)
-inits3 <- list(mu = -3, tau = 2)
+# Give each JAGS chain a reproducible random stream.
+chain_start <- function(mu, tau, seed) {
+  list(mu = mu, tau = tau, .RNG.name = "base::Mersenne-Twister",
+       .RNG.seed = seed)
+}
+inits1 <- chain_start(0, 1, 8311)
+inits2 <- chain_start(5, 0.5, 8312)
+inits3 <- chain_start(-3, 2, 8313)
 ```
 
 ### Step 4: Build the JAGS model
@@ -891,7 +924,29 @@ This gives posterior means, standard deviations, and quantiles for each monitore
 A traceplot displays the sampled values in the order they were generated.
 
 ```{r traceplot}
-traceplot(mcmc_out)
+# One row per draw and parameter, with a column identifying the chain.
+chain_data <- function(chains) {
+  do.call(rbind, lapply(seq_along(chains), function(i) {
+    m <- as.matrix(chains[[i]])
+    data.frame(chain = paste("Chain", i),
+               iteration = rep(as.numeric(time(chains[[i]])), ncol(m)),
+               parameter = rep(colnames(m), each = nrow(m)),
+               value = as.vector(m))
+  }))
+}
+chain_colours <- c("Chain 1" = "#0039A6", "Chain 2" = "#AC401D",
+                   "Chain 3" = "#007366")
+trace_by_chain <- function(d) {
+  ggplot(d, aes(iteration, value, colour = chain)) +
+    geom_line(linewidth = 0.25) +
+    facet_wrap(~ chain, ncol = 1) +
+    scale_colour_manual(values = chain_colours) +
+    labs(x = "Iteration", y = unique(d$parameter), colour = NULL) +
+    theme_minimal() + theme(legend.position = "top")
+}
+draws <- chain_data(mcmc_out)
+by_parameter <- split(draws, draws$parameter)
+for (d in by_parameter) print(trace_by_chain(d))
 ```
 
 Interpretation:
@@ -905,7 +960,21 @@ Interpretation:
 ```{r density-plot}
 #| fig-width: 10
 #| fig-height: 8
-plot(mcmc_out)
+trace_density <- function(d) {
+  g <- ggplot(d, aes(colour = chain)) +
+    scale_colour_manual(values = chain_colours) +
+    labs(colour = NULL) + theme_minimal()
+  traces <- g + geom_line(aes(iteration, value), linewidth = 0.2,
+                          alpha = 0.65, show.legend = FALSE) +
+    facet_wrap(~ parameter, scales = "free_y", ncol = 1) +
+    labs(x = "Iteration", y = "Draw")
+  densities <- g + geom_density(aes(value), linewidth = 0.85) +
+    facet_wrap(~ parameter, scales = "free", ncol = 1) +
+    labs(x = "Draw", y = "Density")
+  ((traces | densities) + plot_layout(guides = "collect")) &
+    theme(legend.position = "top")
+}
+trace_density(draws)
 ```
 
 This produces both traceplots and marginal density plots.
@@ -920,7 +989,23 @@ Interpretation:
 Autocorrelation shows how strongly the samples depend on previous draws.
 
 ```{r auto plot}
-autocorr.plot(mcmc_out)
+chain_acf <- function(d) {
+  correlations <- do.call(rbind, lapply(split(d, d$chain), function(z) {
+    r <- acf(z$value, lag.max = 40, plot = FALSE)
+    data.frame(chain = z$chain[1], lag = as.vector(r$lag),
+               correlation = as.vector(r$acf))
+  }))
+  ggplot(correlations) +
+    geom_hline(yintercept = 0, colour = "grey60") +
+    geom_segment(aes(x = lag, xend = lag, y = 0, yend = correlation,
+                     colour = chain), linewidth = 0.8) +
+    facet_wrap(~ chain, ncol = 1) +
+    scale_colour_manual(values = chain_colours) +
+    labs(title = paste("Autocorrelation of", unique(d$parameter)),
+         x = "Lag", y = "Autocorrelation", colour = NULL) +
+    theme_minimal() + theme(legend.position = "top")
+}
+for (d in by_parameter) print(chain_acf(d))
 ```
 
 Interpretation: 
@@ -934,7 +1019,29 @@ A standard convergence diagnostic is the Gelman–Rubin statistic.
 
 ```{r gelman }
 gelman.diag(mcmc_out)
-gelman.plot(mcmc_out)
+# Compute the diagnostic on successively longer runs.
+shrinkage_plot <- function(chains) {
+  ends <- round(seq(start(chains) + 50, end(chains), length.out = 51))
+  stats <- do.call(rbind, lapply(ends, function(last) {
+    fit <- gelman.diag(window(chains, end = last), multivariate = FALSE)
+    m <- fit$psrf
+    data.frame(iteration = last, parameter = rep(rownames(m), 2),
+               statistic = rep(c("Point estimate", "97.5% upper limit"),
+                               each = nrow(m)), factor = as.vector(m))
+  }))
+  ggplot(stats, aes(iteration, factor, colour = statistic,
+                    linetype = statistic)) +
+    geom_line(linewidth = 0.85) +
+    facet_wrap(~ parameter, ncol = 1, scales = "free_y") +
+    scale_colour_manual(values = c("Point estimate" = "#0039A6",
+                                   "97.5% upper limit" = "#AC401D")) +
+    scale_linetype_manual(values = c("Point estimate" = 1,
+                                     "97.5% upper limit" = 2)) +
+    labs(x = "Last iteration", y = "Shrink factor",
+         colour = NULL, linetype = NULL) +
+    theme_minimal() + theme(legend.position = "top")
+}
+shrinkage_plot(mcmc_out)
 ```
 
 Interpretation: 
@@ -980,11 +1087,15 @@ In practice, no single diagnostic is sufficient on its own. It is best to use se
 
 Putting everything together
 
+Use the ggplot2 functions defined in Steps 8–11 to compare chains on the same scales.
+
 ```{r alltogether}
 #| fig-width: 10
 #| fig-height: 8
 library(rjags)
 library(coda)
+library(ggplot2)
+library(patchwork)
 
 set.seed(8310)
 
@@ -1011,9 +1122,14 @@ model {
 "
 
 # Initial values
-inits1 <- list(mu = 0,  tau = 1)
-inits2 <- list(mu = 5,  tau = 0.5)
-inits3 <- list(mu = -3, tau = 2)
+# Give each JAGS chain a reproducible random stream.
+chain_start <- function(mu, tau, seed) {
+  list(mu = mu, tau = tau, .RNG.name = "base::Mersenne-Twister",
+       .RNG.seed = seed)
+}
+inits1 <- chain_start(0, 1, 8311)
+inits2 <- chain_start(5, 0.5, 8312)
+inits3 <- chain_start(-3, 2, 8313)
 
 # Build model
 jags_mod <- jags.model(
@@ -1038,11 +1154,14 @@ mcmc_out <- coda.samples(
 summary(mcmc_out)
 
 # Diagnostics
-coda::traceplot(mcmc_out)
-plot(mcmc_out)
-coda::autocorr.plot(mcmc_out)
+# Reuse the ggplot2 functions defined in Steps 8–11.
+draws <- chain_data(mcmc_out)
+by_parameter <- split(draws, draws$parameter)
+for (d in by_parameter) print(trace_by_chain(d))
+trace_density(draws)
+for (d in by_parameter) print(chain_acf(d))
 coda::gelman.diag(mcmc_out)
-coda::gelman.plot(mcmc_out)
+shrinkage_plot(mcmc_out)
 coda::effectiveSize(mcmc_out)
 coda::autocorr.diag(mcmc_out)
 ```

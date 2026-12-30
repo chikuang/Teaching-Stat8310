@@ -574,12 +574,12 @@ mean(y_tilde)
 var(y_tilde)
 
 
-hist(y_tilde,
-     breaks = seq(-0.5, max(y_tilde) + 0.5, by = 1),
-     col = "grey85",
-     border = "white",
-     main = "Posterior predictive distribution",
-     xlab = expression(tilde(Y)))
+ggplot(data.frame(count = y_tilde), aes(count)) +
+  geom_histogram(aes(fill = "Posterior predictive draws"),
+                 binwidth = 1, boundary = -0.5, colour = "white") +
+  scale_fill_manual(values = "#0039A6") +
+  labs(x = "Future count", y = "Frequency", fill = NULL) +
+  theme_minimal() + theme(legend.position = "top")
 ```
 
 This histogram represents the distribution of a future observation $\tilde Y$ given the observed data $y$.

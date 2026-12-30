@@ -4,7 +4,8 @@ project:
     - lectures/**
 
 book:
-  title: "STAT8310 - Bayesian Data Analysis"
+  output-file: "STAT8310---Bayesian-Data-Analysis"
+  title: "STAT 8310 - Bayesian Data Analysis"
   subtitle: "Spring 2027"
   author: "Chi-Kuang Yeh"
   date: today
@@ -28,6 +29,9 @@ book:
         - App_B-jags.qmd
     - references.qmd
   navbar:
+    title: "[STAT 8310 · 2027 Spring]{.course-term} Bayesian Data Analysis"
+    logo: lectures/sleepimon.jpg
+    logo-alt: Sleepimon
     right:
       - icon: github
         href: https://github.com/chikuang/Teaching-Stat8310/tree/2027S
@@ -52,6 +56,7 @@ format:
     code-fold: true
     code-summary: "Show R code"
     filters:
+      - filters/plot-keys.lua
       - filters/html-code-fold.lua
     cache: true
   pdf:
@@ -73,6 +78,7 @@ format:
       - pdf-environments.tex
       - pdf-page-style.tex
     filters:
+      - filters/plot-keys.lua
       - filters/pdf-callouts.lua
       - filters/pdf-layout.lua
       - filters/course-links.lua

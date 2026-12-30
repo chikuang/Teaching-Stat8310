@@ -377,26 +377,33 @@ Smax <- 1000
 theta_seq <- rgamma(Smax, shape = shape_post, rate = rate_post)
 cum_mean  <- cumsum(theta_seq) / seq_along(theta_seq)
 
-plot(cum_mean, type="l",
-     xlab="Number of draws (S)",
-     ylab="Cumulative Monte Carlo mean")
-abline(h = mean_exact, lty = 2, lwd = 2)
+running <- data.frame(draw = seq_len(Smax), mean = cum_mean)
+ggplot(running, aes(draw, mean)) +
+  geom_line(aes(colour = "Running mean"), linewidth = 0.65) +
+  geom_hline(aes(yintercept = mean_exact, colour = "Exact mean"),
+             linetype = "dashed", linewidth = 0.9) +
+  scale_colour_manual(values = c("Running mean" = "#0039A6",
+                                 "Exact mean" = "#AC401D")) +
+  labs(x = "Number of draws", y = "Posterior mean", colour = NULL) +
+  theme_minimal() + theme(legend.position = "top")
 ```
 
 ```{r}
-xgrid <- seq(0.5, 2.5, length.out = 400)
-true_pdf <- dgamma(xgrid, shape = shape_post, rate = rate_post)
-
-par(mfrow=c(1,3))
-
-for (S in c(10,100,1000)) {
-  x <- get(paste0("theta_mc", S))
-  hist(x, prob=TRUE,
-       main=paste0("S = ", S),
-       xlab=expression(theta),
-       border="black")
-  lines(xgrid, true_pdf, lwd=2)
-}
+samples <- data.frame(
+  draws = factor(rep(c(10, 100, 1000), c(10, 100, 1000))),
+  rate = c(theta_mc10, theta_mc100, theta_mc1000)
+)
+ggplot(samples, aes(rate)) +
+  geom_histogram(aes(y = after_stat(density), fill = "Simulated draws"),
+                 bins = 16, colour = "white") +
+  stat_function(aes(colour = "Exact gamma density"), fun = dgamma,
+                args = list(shape = shape_post, rate = rate_post),
+                linewidth = 1) +
+  facet_wrap(~ draws, labeller = label_both) +
+  scale_colour_manual(values = "#0039A6") +
+  scale_fill_manual(values = "#80AFDC") +
+  labs(x = "Rate", y = "Density", colour = NULL, fill = NULL) +
+  theme_minimal() + theme(legend.position = "top")
 ```
 :::
 

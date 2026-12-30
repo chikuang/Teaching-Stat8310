@@ -74,11 +74,18 @@ between these fields. Keep headings unique across all lectures.
 
 Each entry in _slides/guides.txt supplies four definitions, the heading
 after which to place a figure, its accessible description and three
-worked steps. The figures use R and ragg in _slides/figures.R. The notes
+worked steps. The figures use ggplot2 and ragg in _slides/figures.R. The notes
 use the same files in lectures/figures. Keep the Quarto figure IDs in
 the form fig-read-NAME so the Notes link can open the matching figure.
 Press N for notation or G for the illustrated example on any lecture
 page. Escape closes the reference panel without changing slides.
+
+Generate all statistical charts with ggplot2 and give each one a legend.
+The two concept diagrams are built in _slides/diagrams.R.
+The interactive plots in _slides/demos.R use svglite and jsonlite to bundle
+each slider setting as a vector graphic. Each lecture loads only its own
+bundles from lectures/plots. For plots without an embedded key, the notes
+and lecture viewer share the entries in _slides/plot-keys.json.
 
 The builder writes each lecture and also combines its complete sequence
 of slides into the chapter deck after a clickable chapter index. Press O

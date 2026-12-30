@@ -10,6 +10,8 @@ const write = (p,s) => fs.writeFileSync(path.join(out,p),s);
 fs.mkdirSync(out+'/fonts',{recursive:true});
 execFileSync('Rscript',['--vanilla','run.R'],{stdio:'inherit'});
 execFileSync('Rscript',['--vanilla','figures.R'],{stdio:'inherit'});
+execFileSync('Rscript',['--vanilla','diagrams.R'],{stdio:'inherit'});
+execFileSync('Rscript',['--vanilla','demos.R'],{stdio:'inherit'});
 for(const f of fs.readdirSync('assets'))fs.copyFileSync('assets/'+f,out+'/'+f);
 for(const f of ['slides.css','slides.js','demos.js','examples.R'])fs.copyFileSync(f,out+'/'+f);
 const dist='node_modules/katex/dist/';
@@ -75,11 +77,20 @@ function code(spec){
 function answer(q,a){
  return '<div class="question"><p>'+format(q)+'</p><details><summary><span>Show answer</span><span>Hide answer</span></summary><p>'+format(a)+'</p></details></div>';
 }
+const version='legends1';
+const plotKeys=JSON.parse(read('plot-keys.json'));
+function originalPlot(src,title){
+ const key=plotKeys[src];
+ if(!key)throw Error('No legend for '+src);
+ const items=key.map(([kind,colour,label])=>'<span><i aria-hidden="true" class="key-'+kind+'" style="color:#'+colour+'"></i>'+escape(label)+'</span>');
+ return '<div class="plot-pair"><img class="figure" src="../'+src+'" alt="'+escape(title)+'">'+
+  '<div class="plot-key"><strong>Legend</strong>'+items.join('')+'</div></div>';
+}
 function piece(t,d){
  if(t[0]==='=')return '<div class="equation">'+format(t.slice(1).trim(),true)+'</div>';
  if(t[0]==='%')return code(t.slice(1));
  if(t[0]==='~')return '<div class="demo" data-demo="'+t.slice(1)+'"></div>';
- if(t[0]==='!')return '<img class="figure" src="../'+d.chapter+'_files/figure-html/'+t.slice(1)+'-1.png" alt="'+escape(d.currentTitle)+'">';
+ if(t[0]==='!')return originalPlot(d.chapter+'_files/figure-html/'+t.slice(1)+'-1.png',d.currentTitle);
  const qa=t.split(/(?<=[?.])\^/);
  if(qa.length===2)return answer(qa[0],qa[1]);
  return '<p>'+format(t)+'</p>';
@@ -100,7 +111,7 @@ function glossary(g){
     '<div><dt>'+format(symbol)+'</dt><dd>'+format(meaning)+'</dd></div>').join('')+'</dl>';
 }
 function diagram(g){
-  return '<img class="figure" src="figures/'+g.plot+'.png" alt="'+escape(g.alt)+'">'+
+  return '<img class="figure" src="figures/'+g.plot+'.png?v='+version+'" alt="'+escape(g.alt)+'">'+
     '<ol class="steps">'+g.steps.map(t=>'<li>'+format(t)+'</li>').join('')+'</ol>';
 }
 // Keep chapter and lecture filenames stable for course bookmarks.
@@ -151,7 +162,7 @@ for(const [idx,d] of decks.entries()){
 
 // The numeric title follows the course order. The file IDs stay stable for bookmarks.
 const sessions=decks.flatMap(d=>d.sessions);
-const version='illustrated1';
+
 const url=item=>item.id+'.html?v='+version;
 const logos='<span class="course-marks"><img src="georgia-state-mark.svg" alt="Georgia State University" class="gsu"><img src="sleepimon.jpg" alt="Sleepimon" class="sleepimon"></span>';
 function plan(s,core){
@@ -206,7 +217,12 @@ function publish(item,slides,outlinePage){
   const home='../index.html#'+item.id;
   const total=slides.length;
   const body=slides.map((s,i)=>s.replace('<section ','<section id="'+(i+1)+'" '+(i?'hidden ':''))).join('\n');
-  write(item.id+'.html','<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+'</title><meta name="author" content="Chi-Kuang Yeh"><link rel="icon" href="sleepimon.jpg"><link rel="stylesheet" href="katex.css"><link rel="stylesheet" href="slides.css?v='+version+'"><script defer src="demos.js"></script><script defer src="slides.js?v='+version+'"></script></head>\n<body><main aria-label="'+title+'">'+logos+body+
+  const demoIds=new Set(Array.from(body.matchAll(/data-demo="([a-z]+)"/g),m=>m[1]));
+  const bundles=Array.from(demoIds,id=>{
+    if(!fs.existsSync(out+'/plots/'+id+'.js'))throw Error('Missing ggplot2 figures for '+id);
+    return '<script defer src="plots/'+id+'.js?v='+version+'"></script>';
+  }).join('');
+  write(item.id+'.html','<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+'</title><meta name="author" content="Chi-Kuang Yeh"><link rel="icon" href="sleepimon.jpg"><link rel="stylesheet" href="katex.css"><link rel="stylesheet" href="slides.css?v='+version+'">'+bundles+'<script defer src="demos.js?v='+version+'"></script><script defer src="slides.js?v='+version+'"></script></head>\n<body><main aria-label="'+title+'">'+logos+body+
     '<footer><a class="back" href="'+home+'" title="Return to the lecture list" aria-label="Return to the lecture list"><span id="counter">1 / '+total+'</span></a><span class="byline">Chi-Kuang Yeh</span><nav aria-label="Presentation controls"><button class="tool" id="symbols" title="Notation (N)" aria-haspopup="dialog">Notation</button><button class="tool" id="chart" title="Worked example (G)" aria-haspopup="dialog">Figure</button><a id="notes" href="'+item.notes+'" target="_blank" rel="noopener">Notes ↗</a><a id="outline" href="#'+outlinePage+'" title="Outline (O)">Outline</a><button id="full" title="Full screen (F)" aria-label="Full screen">⛶</button><button id="prev" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">→</button></nav></footer><progress aria-label="Lecture progress" max="'+total+'" value="1"></progress><span class="sr" role="status" aria-live="polite"></span></main></body></html>\n');
   console.log(item.name,total,item.title);
 }
