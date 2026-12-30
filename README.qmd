@@ -52,13 +52,20 @@ Each deck starts with a single hash heading. A line beginning with a colon
 starts an outline section. Each following line represents one slide, with
 a vertical bar separating fields. The final page poses a question.
 
-Each chapter also has independent parts in _slides/sessions.txt.
-Each part starts with a colon, the part title, a vertical bar and the
-exact heading of the first shared slide. The first new slide introduces
-the session. The others follow its shared slides and end with an exit
-question. The builder checks the breakpoints, writes the full chapters
-and their individual parts, and updates only the slide links in the
-Planned Topics table. Keep the chapter IDs stable for existing bookmarks.
+The ordered sessions in _slides/sessions.txt determine lecture numbers.
+The filenames remain stable for bookmarked links. Each session header
+contains a title, the first shared slide heading, the second teaching
+block's first heading and two durations in minutes, separated by vertical
+bars. The first new slide is the warm-up. The remaining new slides follow
+the shared material, ending with an exit question. The agenda reserves
+seven minutes for the opening and five for the final question. Practice
+and discussion use the remaining time in the 75-minute class.
+
+The builder writes each lecture and also combines its complete sequence
+of slides into the chapter deck after a clickable chapter index. Press O
+for the current deck's outline. Keep the chapter order, status and dates
+in the Planned Topics table in index.qmd. The same rows generate the web
+directory and the PDF links.
 
 The GSU mark comes from the instructor’s website. The
 [Sleepimon logo](https://raw.githubusercontent.com/sleepimon/.github/main/profile/assets/sleepimon.jpg)

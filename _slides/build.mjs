@@ -32,12 +32,12 @@ let deck,section;
 for(const file of ['lectures.txt','simulation.txt','models.txt']){
  for (const line of read(file).trim().split('\n').filter(Boolean)){
   if(line.startsWith('# ')){
-    const [title,chapter,group,label]=line.slice(2).split('|');
-    deck={title,chapter,group,label,parts:[],pages:[],id:'L'+String(decks.length+1).padStart(2,'0')};
+    const [title,chapter,,label]=line.slice(2).split('|');
+    deck={title,chapter,label,parts:[],pages:[],id:'L'+String(decks.length+1).padStart(2,'0')};
     decks.push(deck);
   }else if(line.startsWith(':')){
     section=line.slice(1);
-    deck.parts.push({section,n:deck.pages.length+3});
+    deck.parts.push({section});
   }else{
     deck.pages.push({...parsePage(line),section});
   }
@@ -72,7 +72,7 @@ function piece(t,d){
  if(t[0]==='%')return code(t.slice(1));
  if(t[0]==='~')return '<div class="demo" data-demo="'+t.slice(1)+'"></div>';
  if(t[0]==='!')return '<img class="figure" src="../'+d.chapter+'_files/figure-html/'+t.slice(1)+'-1.png" alt="'+escape(d.currentTitle)+'">';
- const qa=t.split(/(?<=\?)\^/);
+ const qa=t.split(/(?<=[?.])\^/);
  if(qa.length===2)return answer(qa[0],qa[1]);
  return '<p>'+format(t)+'</p>';
 }
@@ -85,11 +85,11 @@ for(const line of read('sessions.txt').trim().split('\n').filter(Boolean)){
     if(!source || source.sessions) throw Error('Unknown or repeated chapter '+line);
     source.sessions=[];
   }else if(line.startsWith(':')){
-    const [title,start]=line.slice(1).split('|');
+    const [title,start,transition,minutesA,minutesB]=line.slice(1).split('|');
     const matches=source.pages.filter(p=>p.head===start);
     if(matches.length!==1) throw Error('Expected one starting slide for '+line);
     const letter=String.fromCharCode(65+source.sessions.length);
-    lesson={id:source.id+letter,letter,title,start:source.pages.indexOf(matches[0]),extras:[]};
+    lesson={id:source.id+letter,title,timing:[transition,+minutesA,+minutesB],start:source.pages.indexOf(matches[0]),extras:[]};
     source.sessions.push(lesson);
   }else{
     lesson.extras.push(parsePage(line));
@@ -112,78 +112,117 @@ for(const [idx,d] of decks.entries()){
     const [opener,...practice]=s.extras;
     s.pages=[{...opener,section:'Warm-up',notes:first.notes},...core,
       ...practice.map(p=>({...p,section:'Practice',notes:last.notes}))];
-    s.parts=[{section:opener.head,n:3}];
-    for(const [k,p] of core.entries()){
-      if(k===0||core[k-1].section!==p.section) s.parts.push({section:p.section,n:4+k});
-    }
-    s.parts.push({section:practice[0].head,n:4+core.length});
+    s.parts=plan(s,core,practice);
   }
 }
 
+// The numeric title follows the course order. The file IDs stay stable for bookmarks.
 const sessions=decks.flatMap(d=>d.sessions);
-const logos=(path='')=>'<span class="course-marks"><img src="'+path+'georgia-state-mark.svg" alt="Georgia State University" class="gsu"><img src="'+path+'sleepimon.jpg" alt="Sleepimon" class="sleepimon"></span>';
-const cssVersion='sessions-1';
-function render(d,item,next){
-  const split=d!==item;
-  const total=item.pages.length+2;
-  const label=d.label+' &nbsp; · &nbsp; '+item.id+(split?' &nbsp; · &nbsp; Part '+item.letter:'');
-  const home='../index.html#'+item.id;
-  const title='STAT 8310 · '+item.id+' · '+item.title+' | Chi-Kuang Yeh';
+const version='lecture75';
+const url=item=>item.id+'.html?v='+version;
+const logos='<span class="course-marks"><img src="georgia-state-mark.svg" alt="Georgia State University" class="gsu"><img src="sleepimon.jpg" alt="Sleepimon" class="sleepimon"></span>';
+function clock(minutes){return num(Math.floor(minutes/60))+':'+num(minutes%60);}
+function plan(s,core,practice){
+  // A named transition splits the common material into two teaching blocks.
+  const [second,a,b]=s.timing;
+  const cut=core.findIndex(p=>p.head===second);
+  const firstHeading=core[0].section===core[cut]?.section?core[0].head:core[0].section;
+  if(cut<1||!Number.isInteger(a)||!Number.isInteger(b)||a<1||b<1||a+b>=63)
+    throw Error('Check class timing for '+s.id);
+  let t=17*60+30;
+  const blocks=[
+    [7,3,s.pages[0].head],
+    [a,4,firstHeading],
+    [b,4+cut,core[cut-1].section===core[cut].section?core[cut].head:core[cut].section],
+    [63-a-b,4+core.length,'Practice and discussion'],
+    [5,s.pages.length+2,'Exit question']
+  ].map(([minutes,n,section])=>{
+    const start=t;
+    t+=minutes;
+    return {n,section,minutes,time:clock(start)+'–'+clock(t)};
+  });
+  if(t!==18*60+45||practice.length<2) throw Error('Incomplete plan for '+s.id);
+  return blocks;
+}
+function lectureSlides(d,s,offset,combined){
+  const label=d.label+' &nbsp; · &nbsp; '+s.name;
   const slides=[];
-  slides.push('<section class="cover"><div><div class="eyebrow">STAT 8310 &nbsp; · &nbsp; Spring 2027 &nbsp; · &nbsp; '+label+'</div>'+
-    '<h1>'+item.title+'</h1><div class="credit"><strong>Chi-Kuang Yeh</strong></div>'+
+  const home='../index.html#'+s.id;
+  const next=sessions[s.number];
+  const target=next&&combined&&d.sessions.includes(next)?'#'+(offset+s.pages.length+3):next&&url(next);
+  slides.push('<section class="cover" data-notes="'+s.notes+'"><div><div class="eyebrow">STAT 8310 &nbsp; · &nbsp; Spring 2027 &nbsp; · &nbsp; '+label+'</div>'+
+    '<h1>'+s.title+'</h1><div class="credit"><strong>Chi-Kuang Yeh</strong></div>'+
     '<p class="department">Department of Mathematics and Statistics<br>Georgia State University</p></div></section>');
-  const outline=item.parts.map(({section,n},j)=>
-    '<li><a href="#'+n+'"><b>'+num(j+1)+'</b> '+format(section)+' <small>'+num(n)+'</small></a></li>').join('');
-  slides.push('<section class="outline" hidden><div class="eyebrow">STAT 8310 &nbsp; · &nbsp; '+label+'</div>'+
-    '<h2>Lecture outline</h2><ol>'+outline+'</ol><p><a href="'+item.notes+'">'+d.label+' notes</a> &nbsp; · &nbsp; '+
+  const outline=s.parts.map(({section,n,time,minutes})=>
+    '<li><a href="#'+(offset+n)+'"><b>'+time+'</b> <span>'+format(section)+'</span><small>'+minutes+' min</small></a></li>').join('');
+  slides.push('<section class="outline agenda" data-notes="'+s.notes+'"><div class="eyebrow">STAT 8310 &nbsp; · &nbsp; '+label+' &nbsp; · &nbsp; 75 minutes</div>'+
+    '<h2>Lecture outline</h2><ol>'+outline+'</ol><p><a href="'+s.notes+'">'+d.label+' notes</a> &nbsp; · &nbsp; '+
     '<a href="examples.R" download>R examples</a> &nbsp; · &nbsp; '+
-    (split?'<a href="'+d.id+'.html">Full chapter</a>':'<a href="'+home+'">Individual parts</a>')+'</p></section>');
-  for(const [i,p] of item.pages.entries()){
-    const ending=i===item.pages.length-1;
+    (combined?'<a href="#1">Chapter outline</a>':'<a href="'+url(d)+'">Full chapter</a>')+'</p></section>');
+  for(const [i,p] of s.pages.entries()){
+    const ending=i===s.pages.length-1;
     const quiz=p.head.startsWith('?');
-    if(ending&&!quiz) throw Error('Missing exit question '+item.id);
-    const kind=ending?'closing':p.fields.some(s=>s.startsWith('!'))?'visual':p.fields.some(s=>s.startsWith('%'))?'lab':p.fields.some(s=>s.startsWith('~'))?'interactive':'lesson';
+    if(ending&&!quiz) throw Error('Missing exit question '+s.id);
+    const kind=ending?'closing':p.fields.some(t=>t.startsWith('!'))?'visual':p.fields.some(t=>t.startsWith('%'))?'lab':p.fields.some(t=>t.startsWith('~'))?'interactive':'lesson';
     const head=p.head.replace(/^\?/,'');
     let body=quiz?answer(...p.fields):p.fields.map(t=>piece(t,{chapter:d.chapter,currentTitle:head})).join('');
     if(ending){
-      const advance=next?'<a href="'+next.id+'.html">Next &nbsp;·&nbsp; '+next.id+' &nbsp; '+next.title+' →</a>':'<a href="../project.html">Project guidelines →</a>';
+      const advance=next?'<a href="'+target+'">Next &nbsp;·&nbsp; '+next.name+' &nbsp; '+next.title+' →</a>':'<a href="../project.html">Project guidelines →</a>';
       body+='<p class="continue"><a href="'+home+'">Lecture list</a>'+advance+'</p>';
     }
-    slides.push('<section hidden class="'+kind+'" data-notes="'+p.notes+'"><div class="eyebrow">STAT 8310 &nbsp; · &nbsp; '+item.id+' &nbsp; · &nbsp; '+(ending?'Exit question':p.section)+'</div><h2>'+format(head)+'</h2><div class="body">'+body+'</div></section>');
+    slides.push('<section class="'+kind+'" data-notes="'+p.notes+'"><div class="eyebrow">STAT 8310 &nbsp; · &nbsp; '+s.name+' &nbsp; · &nbsp; '+(ending?'Exit question':p.section)+'</div><h2>'+format(head)+'</h2><div class="body">'+body+'</div></section>');
   }
-  const body=slides.map((s,i)=>s.replace('<section ','<section id="'+(i+1)+'" ')).join('\n');
-  write(item.id+'.html','<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+'</title><meta name="author" content="Chi-Kuang Yeh"><link rel="icon" href="sleepimon.jpg"><link rel="stylesheet" href="katex.css"><link rel="stylesheet" href="slides.css?v='+cssVersion+'"><script defer src="demos.js"></script><script defer src="slides.js"></script></head>\n<body><main aria-label="'+title+'">'+logos()+body+
-    '<footer><a class="back" href="'+home+'" title="Return to the lecture list" aria-label="Return to the lecture list"><span id="counter">1 / '+total+'</span></a><span class="byline">Chi-Kuang Yeh</span><nav aria-label="Presentation controls"><a id="notes" href="'+item.notes+'" target="_blank" rel="noopener">Notes ↗</a><a href="#2" title="Outline (O)">Outline</a><button id="full" title="Full screen (F)" aria-label="Full screen">⛶</button><button id="prev" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">→</button></nav></footer><progress aria-label="Lecture progress" max="'+total+'" value="1"></progress><span class="sr" role="status" aria-live="polite"></span></main></body></html>\n');
-  console.log(item.id,total,item.title);
+  return slides;
 }
-let directory='<div class="lecturer"><strong><a href="https://chikuang.github.io/">Chi-Kuang Yeh</a></strong>'+logos('lectures/')+'</div>'+
-  '<p class="directions">Choose a part for class or open the full chapter. Use ← and → to change slides, F for full screen and O for the outline.</p>\n<nav class="lecture-list" aria-label="HTML lecture slides">\n';
-const groups=['I','II','III'];let last='',group=0;
-for(const [idx,d] of decks.entries()){
-  if(d.group!==last){
-    directory+='<div class="part-label">'+groups[group++]+' &nbsp;·&nbsp; '+d.group+'</div>\n';
-    last=d.group;
-  }
-  directory+='<div class="chapter-row"><strong>'+d.label+' &nbsp; '+d.title+'</strong><a id="'+d.id+'" href="lectures/'+d.id+'.html">Full chapter</a></div>\n';
-  render(d,d,decks[idx+1]);
+function publish(item,slides,outlinePage){
+  const title='STAT 8310 · '+item.name+' · '+item.title+' | Chi-Kuang Yeh';
+  const home='../index.html#'+item.id;
+  const total=slides.length;
+  const body=slides.map((s,i)=>s.replace('<section ','<section id="'+(i+1)+'" '+(i?'hidden ':''))).join('\n');
+  write(item.id+'.html','<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+'</title><meta name="author" content="Chi-Kuang Yeh"><link rel="icon" href="sleepimon.jpg"><link rel="stylesheet" href="katex.css"><link rel="stylesheet" href="slides.css?v='+version+'"><script defer src="demos.js"></script><script defer src="slides.js?v='+version+'"></script></head>\n<body><main aria-label="'+title+'">'+logos+body+
+    '<footer><a class="back" href="'+home+'" title="Return to the lecture list" aria-label="Return to the lecture list"><span id="counter">1 / '+total+'</span></a><span class="byline">Chi-Kuang Yeh</span><nav aria-label="Presentation controls"><a id="notes" href="'+item.notes+'" target="_blank" rel="noopener">Notes ↗</a><a id="outline" href="#'+outlinePage+'" title="Outline (O)">Outline</a><button id="full" title="Full screen (F)" aria-label="Full screen">⛶</button><button id="prev" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">→</button></nav></footer><progress aria-label="Lecture progress" max="'+total+'" value="1"></progress><span class="sr" role="status" aria-live="polite"></span></main></body></html>\n');
+  console.log(item.name,total,item.title);
+}
+// The chapter view contains one index followed by all slides from each lecture.
+sessions.forEach((s,i)=>{s.number=i+1; s.name='Lecture '+s.number;});
+for(const d of decks){
+  d.name=d.label+' · Full chapter';
+  const chapter=[''];
+  let entries='';
   for(const s of d.sessions){
-    directory+='<a class="topic" id="'+s.id+'" href="lectures/'+s.id+'.html"><b>'+s.id+'</b><span>'+s.title+'</span><small>'+(s.pages.length+2)+' slides →</small></a>\n';
-    render(d,s,sessions[sessions.indexOf(s)+1]);
+    const start=chapter.length+1;
+    const pages=lectureSlides(d,s,chapter.length,true);
+    chapter.push(...pages);
+    entries+='<li><a href="#'+start+'"><b>'+s.name+'</b> <span>'+s.title+'</span><small>Slides '+start+'–'+chapter.length+'</small></a></li>';
+    publish(s,lectureSlides(d,s,0,false),2);
   }
+  d.count=chapter.length;
+  chapter[0]='<section class="outline chapter-index"><div class="eyebrow">STAT 8310 &nbsp; · &nbsp; Spring 2027 &nbsp; · &nbsp; '+d.name+'</div><h1>'+d.title+'</h1><ol>'+entries+'</ol><p><a href="'+d.notes+'">'+d.label+' notes</a> &nbsp; · &nbsp; <a href="../index.html#'+d.id+'">Lecture list</a></p></section>';
+  publish(d,chapter,1);
 }
-fs.writeFileSync('_list.md','\x60\x60\x60{=html}\n'+directory+'</nav>\n\x60\x60\x60\n');
-
-// Only this column is generated. Status, lecture dates and topic labels belong to the instructor.
+let directory='<img class="index-sleepimon" src="lectures/sleepimon.jpg" alt="Sleepimon">'+
+  '<p class="lecturer"><a href="https://chikuang.github.io/">Chi-Kuang Yeh</a> &nbsp; · &nbsp; 75 minutes per lecture</p>\n'+
+  '<nav class="lecture-list" aria-label="HTML lecture slides">\n';
+// Keep the instructor’s status, topic and date fields as the source for both formats.
 let rows=0;
 const index=read('../index.qmd').replace(/^\|[^|]+\|[^|]+\|[^|]+\|[^|]+\|[^|]+\|$/gm,row=>{
   const cells=row.split('|');
   const d=decks.find(item=>cells[3].includes('('+item.chapter+'.qmd)'));
   if(!d)return row;
-  rows++;
-  const link=(item,label)=>'['+label+'](lectures/'+item.id+'.html "'+item.id+' · '+item.title+'")';
-  cells[5]=' '+[link(d,d.id),...d.sessions.map(s=>link(s,s.letter))].join(' ')+' ';
+  if(decks[rows++]!==d) throw Error('Check the teaching order in Planned Topics');
+  const status=escape(cells[1].trim()), date=escape(cells[4].trim());
+  const first=d.sessions[0].number;
+  directory+='<div class="chapter-group" id="'+d.id+'"><div class="chapter-row"><a class="chapter-notes" href="'+d.chapter+'.html" title="Open '+d.label+' notes">'+d.label+' &nbsp; '+d.title+'</a>'+
+    '<span class="schedule">'+status+' '+date+'</span><a class="full" href="lectures/'+url(d)+'" aria-label="Full chapter, '+d.label+', '+d.count+' slides">Full chapter</a></div>\n'+
+    '<ol start="'+first+'" aria-label="'+d.label+' lectures">\n';
+  for(const s of d.sessions){
+    directory+='<li><a class="topic" id="'+s.id+'" href="lectures/'+url(s)+'"><b>'+s.name+'</b> <span>'+s.title+'</span><small>'+(s.pages.length+2)+' slides →</small></a></li>\n';
+  }
+  directory+='</ol></div>\n';
+  cells[2]=' ['+d.label+'](lectures/'+d.id+'.html) ';
+  cells[5]=' '+d.sessions.map(s=>'[Lecture '+s.number+'](lectures/'+s.id+'.html)').join(' · ')+' ';
   return cells.join('|');
 });
 if(rows!==decks.length) throw Error('Check Planned Topics against the slide chapters');
 fs.writeFileSync('../index.qmd',index);
+fs.writeFileSync('_list.md','\x60\x60\x60{=html}\n'+directory+'</nav>\n\x60\x60\x60\n');
