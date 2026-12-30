@@ -47,10 +47,23 @@ block. Quarto numbers examples, definitions, theorems and algorithms.
 ## HTML lecture slides
 
 The homepage includes the generated directory from `_slides/_list.md`.
-Edit the three text files in `_slides/` and the corresponding R examples.
+Edit the chapter slides in `lectures.txt`, `simulation.txt` and `models.txt`.
 Each deck starts with a single hash heading. A line beginning with a colon
 starts an outline section. Each following line represents one slide, with
 a vertical bar separating fields. The final page poses a question.
+
+Each chapter also has independent parts in _slides/sessions.txt.
+Each part starts with a colon, the part title, a vertical bar and the
+exact heading of the first shared slide. The first new slide introduces
+the session. The others follow its shared slides and end with an exit
+question. The builder checks the breakpoints, writes the full chapters
+and their individual parts, and updates only the slide links in the
+Planned Topics table. Keep the chapter IDs stable for existing bookmarks.
+
+The GSU mark comes from the instructor’s website. The
+[Sleepimon logo](https://raw.githubusercontent.com/sleepimon/.github/main/profile/assets/sleepimon.jpg)
+is bundled with the slides for offline use.
+
 The examples run with R, JAGS, rjags and coda. The build uses Node and KaTeX
 for local equation typesetting. No external slide server is needed.
 

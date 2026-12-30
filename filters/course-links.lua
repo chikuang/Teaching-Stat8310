@@ -53,7 +53,7 @@ function Pandoc(document)
   return document:walk({Link = function(link)
     -- The HTML directory uses relative paths. A downloaded PDF needs
     -- absolute destinations to open the same slide decks from disk.
-    if link.target:match("^lectures/L%d%d%.html$") then
+    if link.target:match("^lectures/L%d%d[A-Z]?%.html$") then
       link.target = "https://chikuang.github.io/teaching/2027S_stat8310/" .. link.target
       return link
     end

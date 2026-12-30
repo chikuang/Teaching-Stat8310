@@ -6,7 +6,7 @@
 STAT 8310-002 · CRN 15849 · [GSU class schedule](https://registration.gosolar.gsu.edu/StudentRegistrationSsb/ssb/term/termSelection?mode=search)
 
 ::: {.content-visible when-format="pdf"}
-[HTML slides created by Chi-Kuang Yeh](https://chikuang.github.io/teaching/2027S_stat8310/#lecture-slides)
+[HTML slides](https://chikuang.github.io/teaching/2027S_stat8310/#lecture-slides)
 :::
 
 Course materials: [Full course notes (PDF)](https://chikuang.github.io/teaching/2027S_stat8310/STAT8310---Bayesian-Data-Analysis.pdf) · [GitHub repository (2027S)](https://github.com/chikuang/Teaching-Stat8310/tree/2027S) · [Project guidelines](project.qmd).
@@ -60,19 +60,21 @@ The final project deadline will be announced. See the [project page](project.qmd
 
 The following topics are tentative. The lecture schedule will be announced.
 
+Select the number for the full chapter or a letter for one part.
+
 | Status | Chapter | Topic | Lecture | HTML Slides |
-|:------:|:----------|:---------------------------------------|:-------:|:-----------:|
-| ⏳ | Ch. 1 | [Welcome and Overview](01_intro.qmd) | TBA | [L01](lectures/L01.html) |
-| ⏳ | Appendix A | [Intro to R Programming](App_A-intro-R.qmd) | TBA | [L02](lectures/L02.html) |
-| ⏳ | Ch. 2 | [Probability and Exchangeability](02_probability.qmd) | TBA | [L03](lectures/L03.html) |
-| ⏳ | Ch. 3 | [One Parameter Models](03_bi-1par.qmd) | TBA | [L04](lectures/L04.html) |
-| ⏳ | Ch. 4 | [Monte Carlo](04_MC.qmd) | TBA | [L05](lectures/L05.html) |
-| ⏳ | Ch. 5 | [Gibbs Sampler](05_Gibbs_sampler.qmd) | TBA | [L06](lectures/L06.html) |
-| ⏳ | Appendix B | [Intro to JAGS and BUGS](App_B-jags.qmd) | TBA | [L07](lectures/L07.html) |
-| ⏳ | Ch. 6 | [MCMC Diagnosis](06_MCMC_diagnosis.qmd) | TBA | [L08](lectures/L08.html) |
-| ⏳ | Ch. 7 | [Multivariate Gaussian](07_MVN.qmd) | TBA | [L09](lectures/L09.html) |
-| ⏳ | Ch. 8 | [Selected topic: Bayesian Machine Learning](08_BML.qmd) | TBA | [L10](lectures/L10.html) |
-| ⏳ | Ch. 9 | [Selected topic: Modern Bayesian Computation](09_VI_GP.qmd) | TBA | [L11](lectures/L11.html) |
+|:------:|:----------|:------------------------------------|:-------:|:--------------:|
+| ⏳ | Ch. 1 | [Welcome and Overview](01_intro.qmd) | TBA | [L01](lectures/L01.html "L01 · Welcome to Bayesian data analysis") [A](lectures/L01A.html "L01A · Trials, likelihood and Bayes’ rule") [B](lectures/L01B.html "L01B · Prediction and decisions") |
+| ⏳ | Appendix A | [Intro to R Programming](App_A-intro-R.qmd) | TBA | [L02](lectures/L02.html "L02 · A first Bayesian analysis in R") [A](lectures/L02A.html "L02A · Scripts, vectors and data frames") [B](lectures/L02B.html "L02B · Probability functions and posterior simulation") |
+| ⏳ | Ch. 2 | [Probability and Exchangeability](02_probability.qmd) | TBA | [L03](lectures/L03.html "L03 · Probability and exchangeability") [A](lectures/L03A.html "L03A · Conditioning and Bayes’ rule") [B](lectures/L03B.html "L03B · Random variables and joint distributions") [C](lectures/L03C.html "L03C · Exchangeability and de Finetti’s theorem") |
+| ⏳ | Ch. 3 | [One Parameter Models](03_bi-1par.qmd) | TBA | [L04](lectures/L04.html "L04 · Inference for one parameter") [A](lectures/L04A.html "L04A · Beta priors and binomial data") [B](lectures/L04B.html "L04B · Credible intervals and prediction") [C](lectures/L04C.html "L04C · Poisson rates and conjugate families") |
+| ⏳ | Ch. 4 | [Monte Carlo](04_MC.qmd) | TBA | [L05](lectures/L05.html "L05 · Monte Carlo methods") [A](lectures/L05A.html "L05A · Posterior averages and simulation error") [B](lectures/L05B.html "L05B · Posterior prediction and model checks") |
+| ⏳ | Ch. 5 | [Gibbs Sampler](05_Gibbs_sampler.qmd) | TBA | [L06](lectures/L06.html "L06 · The Gibbs sampler") [A](lectures/L06A.html "L06A · A joint posterior on a grid") [B](lectures/L06B.html "L06B · Full conditional distributions") [C](lectures/L06C.html "L06C · Running and checking a Gibbs chain") |
+| ⏳ | Appendix B | [Intro to JAGS and BUGS](App_B-jags.qmd) | TBA | [L07](lectures/L07.html "L07 · Bayesian modelling in JAGS") [A](lectures/L07A.html "L07A · A Poisson model in JAGS") [B](lectures/L07B.html "L07B · Running and debugging JAGS") |
+| ⏳ | Ch. 6 | [MCMC Diagnosis](06_MCMC_diagnosis.qmd) | TBA | [L08](lectures/L08.html "L08 · MCMC diagnostics") [A](lectures/L08A.html "L08A · Exploration and autocorrelation") [B](lectures/L08B.html "L08B · Comparing chains and checking tails") |
+| ⏳ | Ch. 7 | [Multivariate Gaussian](07_MVN.qmd) | TBA | [L09](lectures/L09.html "L09 · The multivariate Gaussian model") [A](lectures/L09A.html "L09A · Covariance and Gaussian geometry") [B](lectures/L09B.html "L09B · Conditioning a Gaussian vector") [C](lectures/L09C.html "L09C · Bayesian estimation and imputation") |
+| ⏳ | Ch. 8 | [Selected topic: Bayesian Machine Learning](08_BML.qmd) | TBA | [L10](lectures/L10.html "L10 · Bayesian machine learning") [A](lectures/L10A.html "L10A · Bayesian regression and shrinkage") [B](lectures/L10B.html "L10B · Predictive distributions and validation") |
+| ⏳ | Ch. 9 | [Selected topic: Modern Bayesian Computation](09_VI_GP.qmd) | TBA | [L11](lectures/L11.html "L11 · Variational inference and Gaussian processes") [A](lectures/L11A.html "L11A · Variational inference") [B](lectures/L11B.html "L11B · Gaussian processes and prediction") |
 
 ## Recommended Textbooks
 
