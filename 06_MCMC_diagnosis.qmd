@@ -8,6 +8,8 @@ This question motivates the study of **MCMC diagnostics**.
 
 ## Why do we need diagnostics?
 
+Recall @def-markov-chain and the successive updates in @alg-gibbs-sweep. How much information do dependent draws provide? We will use @exm-autocorrelation and @exm-mcmc-diagnostics to investigate.
+
 The purpose of MC or MCMC approximation is to generate a sequence of parameter values
 
 $$
@@ -536,7 +538,10 @@ How to interpret autocorrelation
 -   If autocorrelation remains large for many lags, the chain mixes slowly.
 -   High autocorrelation means we need many more samples to achieve a good approximation.
 
-::: {.callout-example title="Autocorrelation"}
+::: {#exm-autocorrelation}
+
+## Autocorrelation
+
 
 If we have an independent MC sample, the autocorrelation is zero at all lags. In this case, (auto)correlation is not a problem. As a result, the `acf()` function will show a spike at lag 0 and essentially zero autocorrelation at all other lags.
 
@@ -664,7 +669,10 @@ What would be concerning:
 
 -   a very small effective sample size, indicating that the chain is highly inefficient.
 
-::: {.callout-example title = "traceplots, ACFs, and effective sample size"}
+::: {#exm-mcmc-diagnostics}
+
+## Trace plots, autocorrelation and effective sample size
+
 
 The following code reruns the Gibbs sampler so that the matrix PHI is available for diagnostic plots and effective sample size calculations.
 

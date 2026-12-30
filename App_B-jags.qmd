@@ -1,5 +1,11 @@
 # Introduction to JAGS and BUGS language {.unnumbered}
 
+```{=latex}
+\setcounter{example}{0}
+\renewcommand{\theexample}{\arabic{example}}
+\renewcommand{\theHexample}{appendixB.\arabic{example}}
+```
+
 ## Why learn JAGS?
 
 So far, we have written [Monte Carlo](04_MC.qmd) and [Gibbs samplers](05_Gibbs_sampler.qmd) directly in R. This is useful for understanding the mechanics of Bayesian computation, but it *becomes inconvenient when models are more complicated*.
@@ -164,7 +170,10 @@ model {
 }
 ```
 
-::: {.callout-example title="Poisson--Gamma model"}
+::: {#exm-jags-count}
+
+## Poisson--Gamma model
+
 $$
 Y_i \mid \theta \sim \text{Poisson}(\theta),
 \qquad
@@ -184,7 +193,10 @@ model {
 ```
 :::
 
-::: {.callout-example title="Normal model"}
+::: {#exm-jags-normal}
+
+## Normal model
+
 $$
 Y_i \mid \theta,\tau \sim \text{Normal}(\theta,\tau)
 $$
@@ -230,6 +242,8 @@ params <- c("theta")
 ```
 
 ## Example JAGS workflow
+
+We will apply this workflow to @exm-jags-count and compare the simulations with the exact posterior in @exm-jags-poisson.
 
 ``` r
 library(jagsUI)
@@ -294,7 +308,10 @@ for (i in 1:n) {
 }
 ```
 
-::: {.callout-example title="A completely worked example in JAGS: Poisson--Gamma model"}
+::: {#exm-jags-poisson}
+
+## Poisson–Gamma inference in JAGS
+
 In this section we fit a simple Bayesian Poisson model in **JAGS**. Suppose
 
 $$

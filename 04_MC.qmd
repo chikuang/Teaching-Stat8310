@@ -94,7 +94,7 @@ It was claimed that
 > \Pr(\theta_1 > \theta_2 \mid \text{data}) = 0.97.
 > $$
 
-How do we compute such a probability? From the [previous chapter](03_bi-1par.qmd#the-poisson-model), since $\theta_1$ and $\theta_2$ are conditionally independent given the data $y$, we have $$
+How can we compute this probability for the groups in @exm-birth-rates? From the [previous chapter](03_bi-1par.qmd#the-poisson-model), since $\theta_1$ and $\theta_2$ are conditionally independent given the data $y$, we have $$
 \Pr(\theta_1 > \theta_2 \mid y)
 =
 \int_0^\infty \int_0^{\theta_1}
@@ -188,7 +188,10 @@ Thus Monte Carlo sampling allows us to approximate:
 -   many more
 :::
 
-::: {.callout-example title="(Cont) Estimating probability of  theta1 > theta2"}
+::: {#exm-rate-comparison}
+
+## Comparing two Poisson rates
+
 To approximate $$
 \Pr(\theta_1 > \theta_2 \mid y),
 $$
@@ -291,7 +294,10 @@ $$
 \theta \mid y \sim \text{Gamma}(a+sy,\; b+n).
 $$
 
-::: {.callout-example title="College-Educated Group"}
+::: {#exm-college-group}
+
+## College-Educated Group
+
 For the birth-rate example:
 
 -   $a = 2$
@@ -471,7 +477,10 @@ This produces samples $$
 \sim p(\tilde y \mid y_1,\ldots,y_n),
 $$ which approximate the posterior predictive distribution.
 
-::: {.callout-example title = "Comparing Two Groups"}
+::: {#exm-predictive-groups}
+
+## Comparing Two Groups
+
 
 Suppose we observe two independent groups with Poisson data:
 
@@ -516,6 +525,8 @@ This flexibility is one of the main strengths of MC methods in Bayesian analysis
 
 ## Posterior inference for arbitrary functions
 
+The comparison in @exm-rate-comparison uses an indicator function. The same method applies to other functions of the parameters.
+
 Often we care about the posterior distribution of some *computable* function $g(\theta)$ of a parameter $\theta$. For example, in the binomial model we may be interested in the **log-odds** $$
 \text{log odds}(\theta)
 = \log\!\left(\frac{\theta}{1-\theta}\right)
@@ -545,6 +556,8 @@ $$
 The collection $\{\gamma^{(1)},\ldots,\gamma^{(S)}\}$ approximates the posterior distribution of $\gamma$, so we can estimate posterior means, variances, quantiles, and credible intervals for $\gamma$ directly from these transformed draws.
 
 ### Posterior Predictive Model Checking
+
+We can use draws from @def-posterior-predictive to check whether the model reproduces a feature of the observed data. See @alg-posterior-predictive for the simulation steps.
 
 ```{r}
 library(ggplot2)
@@ -609,7 +622,10 @@ $$ the ratio of the number of women with two children to the number with one chi
 
 For the observed data, $t(y_{\text{obs}}) = 2.$ To assess whether this value is surprising under the model, we examine the posterior predictive distribution of $t(\tilde{Y})$.
 
-::: {.callout-algorithm title="Posterior Predictive MC Procedure"}
+::: {#alg-posterior-predictive}
+
+## Posterior Predictive MC Procedure
+
 For each Monte Carlo iteration $s = 1, \dots, S$:
 
 1.  Sample from the posterior $$\theta^{(s)} \sim p(\theta \mid y_{\text{obs}})$$

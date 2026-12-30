@@ -1,5 +1,7 @@
 project:
   type: book
+  resources:
+    - lectures/**
 
 book:
   title: "STAT8310 - Bayesian Data Analysis"
@@ -45,7 +47,8 @@ format:
     theme:
       - cosmo
       - brand
-    css: custom-callouts-v2.css
+    css: course-8310.css
+    include-after-body: code-tools.html
     code-fold: true
     code-summary: "Show R code"
     filters:

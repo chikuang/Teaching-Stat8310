@@ -126,7 +126,10 @@ Variational inference can be **much faster than MCMC**, especially in large or c
 
 The tradeoff is that the **approximation may be biased**, because we are restricting attention to a smaller family of distributions.
 
-::: {.callout-definition title="Kullback–Leibler divergence"}
+::: {#def-kl}
+
+## Kullback–Leibler divergence
+
 
 The Kullback–Leibler (KL) divergence from $q$ to $p$ is
 
@@ -143,6 +146,8 @@ So minimizing KL divergence tries to make $q$ as close as possible to the poster
 :::
 
 ### The ELBO
+
+We can use @def-kl to express the gap between the log evidence and the evidence lower bound.
 
 Directly minimizing
 

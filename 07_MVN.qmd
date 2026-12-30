@@ -59,7 +59,10 @@ For example, if a student has both a pre-test score and a post-test score, then 
 This is exactly the type of problem the multivariate Gaussian model is designed for.
 
 
-::: {.callout-example title="Motivating example"}
+::: {#exm-paired-measurements}
+
+## Motivating example
+
 
 Suppose each student takes a reading comprehension test **before** and **after** a particular instructional method. For student $i$, let
 
@@ -112,7 +115,10 @@ This kind of example is one of the main motivating examples in Chapter 7 in @hof
 
 :::
 
-::: {.callout-definition title="Multivariate Gaussian"}
+::: {#def-multivariate-gaussian}
+
+## Multivariate Gaussian
+
 
 A random vector
 
@@ -144,7 +150,10 @@ $$
 
 To understand those quantities, we need to unpack the mean vector and covariance matrix.
 
-::: {.callout-definition title="Mean vector"}
+::: {#def-mean-vector}
+
+## Mean vector
+
 
 The mean vector is
 
@@ -157,7 +166,10 @@ Each component $\mu_j$ is the population mean of the $j$th variable.
 
 :::
 
-::: {.callout-definition title="Covariance matrix"}
+::: {#def-covariance}
+
+## Covariance matrix
+
 
 The covariance matrix is
 
@@ -182,7 +194,10 @@ Interpretation:
 The covariance between $Y_j$ and $Y_k$ tells us whether the variables tend to move together.
 
 
-::: {.callout-definition title="Correlation matrix"}
+::: {#def-correlation}
+
+## Correlation matrix
+
 
 A scale-free summary is the correlation
 
@@ -264,13 +279,19 @@ from the univariate Gaussian model.
 
 To work with the multivariate Gaussian density, it is helpful to remember three matrix ideas.
 
-::: {.callout-definition title="Determinant"}
+::: {#def-determinant}
+
+## Determinant
+
 
 For a square matrix $\mathbf{A}$, the quantity $|\mathbf{A}|$ is its **determinant**. Roughly speaking, the determinant measures the size or volume associated with the matrix transformation.
 
 :::
 
-::: {.callout-definition title="Inverse"}
+::: {#def-inverse}
+
+## Inverse
+
 
 For an invertible square matrix $\mathbf{A}$, the inverse $\mathbf{A}^{-1}$ satisfies
 
@@ -282,7 +303,10 @@ where $\mathbf{I}$ is the identity matrix.
 
 :::
 
-::: {.callout-definition title = "Quadratic form"}
+::: {#def-quadratic-form}
+
+## Quadratic form
+
 
 For a vector $\mathbf{x}$ and matrix $\mathbf{A}$, the quantity
 
@@ -305,7 +329,10 @@ The multivariate Gaussian distribution has **elliptical contours**.
 
 This geometric picture is very useful because it helps us understand what covariance actually does.
 
-::: {.callout-example title="bivariate Gaussian distribution"}
+::: {#exm-bivariate}
+
+## bivariate Gaussian distribution
+
 
 ```{r}
 #| label: fig-mvn-geometry
@@ -339,7 +366,10 @@ ggplot(df, aes(x = x, y = y)) +
 
 :::
 
-::: {.callout-example title = "bivariate Gaussian distribution with correlation"}
+::: {#exm-correlation}
+
+## bivariate Gaussian distribution with correlation
+
 
 The next plot shows how correlation changes the orientation of the distribution.
 
@@ -414,6 +444,8 @@ The multivariate Gaussian family is **closed under marginalization**.
 This is especially useful in Bayesian analysis because it lets us study subsets of variables without leaving the Gaussian framework.
 
 ## Conditional distributions
+
+The off-diagonal entries in @def-covariance determine how one coordinate informs another. See @exm-conditional-gaussian for a two-dimensional calculation.
 
 An equally important property is that **conditional distributions are also Gaussian**.
 
@@ -497,7 +529,10 @@ These two properties explain much of its usefulness in Bayesian statistics.
 
 :::
 
-::: {.callout-example title="An example of conditional distributions in a bivariate Gaussian"}
+::: {#exm-conditional-gaussian}
+
+## Conditioning a bivariate Gaussian
+
 
 Suppose
 

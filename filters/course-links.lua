@@ -29,6 +29,20 @@ function Pandoc(document)
   if not FORMAT:match("latex") then
     return nil
   end
+  -- An unnumbered section can inherit the previous example's hyperlink
+  -- in the PDF contents. Give each such heading its own destination.
+  local blocks, unnumbered = pandoc.List(), false
+  for _, block in ipairs(document.blocks) do
+    if block.t == "Header" then
+      if block.level == 1 then
+        unnumbered = block.classes:includes("unnumbered")
+      elseif unnumbered or block.classes:includes("unnumbered") then
+        blocks:insert(pandoc.RawBlock("latex", "\\phantomsection"))
+      end
+    end
+    blocks:insert(block)
+  end
+  document.blocks = blocks
   local chapters, identifiers = {}, {}
   document:walk({Header = function(header)
     identifiers[header.identifier] = true
@@ -37,6 +51,12 @@ function Pandoc(document)
     end
   end})
   return document:walk({Link = function(link)
+    -- The HTML directory uses relative paths. A downloaded PDF needs
+    -- absolute destinations to open the same slide decks from disk.
+    if link.target:match("^lectures/L%d%d%.html$") then
+      link.target = "https://chikuang.github.io/teaching/2027S_stat8310/" .. link.target
+      return link
+    end
     local path, fragment = link.target:match("^([^:#?]+%.qmd)#?(.*)$")
     if not path then
       return nil

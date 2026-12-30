@@ -2,9 +2,22 @@
 
 ## Spring 2027
 
-Welcome to STAT 8310 - Bayesian Data Analysis. This course website is being prepared for Spring 2027. Course arrangements, assessment details, and the lecture schedule are tentative and will be updated before the semester begins.
+**Tuesdays and Thursdays, 17:30–18:45** · **Langdale Hall 323**, Atlanta\
+STAT 8310-002 · CRN 15849 · [GSU class schedule](https://registration.gosolar.gsu.edu/StudentRegistrationSsb/ssb/term/termSelection?mode=search)
+
+::: {.content-visible when-format="pdf"}
+[HTML slides created by Chi-Kuang Yeh](https://chikuang.github.io/teaching/2027S_stat8310/#lecture-slides)
+:::
 
 Course materials: [Full course notes (PDF)](https://chikuang.github.io/teaching/2027S_stat8310/STAT8310---Bayesian-Data-Analysis.pdf) · [GitHub repository (2027S)](https://github.com/chikuang/Teaching-Stat8310/tree/2027S) · [Project guidelines](project.qmd).
+
+::: {.content-visible when-format="html"}
+
+## Lecture slides {#lecture-slides}
+
+{{< include _slides/_list.md >}}
+
+:::
 
 ## Description
 
@@ -47,19 +60,19 @@ The final project deadline will be announced. See the [project page](project.qmd
 
 The following topics are tentative. The lecture schedule will be announced.
 
-| Status | Chapter | Topic | Lecture |
-|:------:|:----------|:--------------------------------------------------|:-------:|
-| ⏳ | Ch. 1 | [Welcome and Overview](01_intro.qmd) | TBA |
-| ⏳ | Appendix A | [Intro to R Programming](App_A-intro-R.qmd) | TBA |
-| ⏳ | Ch. 2 | [Probability and Exchangeability](02_probability.qmd) | TBA |
-| ⏳ | Ch. 3 | [One Parameter Models](03_bi-1par.qmd) | TBA |
-| ⏳ | Ch. 4 | [Monte Carlo](04_MC.qmd) | TBA |
-| ⏳ | Ch. 5 | [Gibbs Sampler](05_Gibbs_sampler.qmd) | TBA |
-| ⏳ | Appendix B | [Intro to JAGS and BUGS](App_B-jags.qmd) | TBA |
-| ⏳ | Ch. 6 | [MCMC Diagnosis](06_MCMC_diagnosis.qmd) | TBA |
-| ⏳ | Ch. 7 | [Multivariate Gaussian](07_MVN.qmd) | TBA |
-| ⏳ | Ch. 8 | [Selected topic: Bayesian Machine Learning](08_BML.qmd) | TBA |
-| ⏳ | Ch. 9 | [Selected topic: Modern Bayesian Computation](09_VI_GP.qmd) | TBA |
+| Status | Chapter | Topic | Lecture | HTML Slides |
+|:------:|:----------|:---------------------------------------|:-------:|:-----------:|
+| ⏳ | Ch. 1 | [Welcome and Overview](01_intro.qmd) | TBA | [L01](lectures/L01.html) |
+| ⏳ | Appendix A | [Intro to R Programming](App_A-intro-R.qmd) | TBA | [L02](lectures/L02.html) |
+| ⏳ | Ch. 2 | [Probability and Exchangeability](02_probability.qmd) | TBA | [L03](lectures/L03.html) |
+| ⏳ | Ch. 3 | [One Parameter Models](03_bi-1par.qmd) | TBA | [L04](lectures/L04.html) |
+| ⏳ | Ch. 4 | [Monte Carlo](04_MC.qmd) | TBA | [L05](lectures/L05.html) |
+| ⏳ | Ch. 5 | [Gibbs Sampler](05_Gibbs_sampler.qmd) | TBA | [L06](lectures/L06.html) |
+| ⏳ | Appendix B | [Intro to JAGS and BUGS](App_B-jags.qmd) | TBA | [L07](lectures/L07.html) |
+| ⏳ | Ch. 6 | [MCMC Diagnosis](06_MCMC_diagnosis.qmd) | TBA | [L08](lectures/L08.html) |
+| ⏳ | Ch. 7 | [Multivariate Gaussian](07_MVN.qmd) | TBA | [L09](lectures/L09.html) |
+| ⏳ | Ch. 8 | [Selected topic: Bayesian Machine Learning](08_BML.qmd) | TBA | [L10](lectures/L10.html) |
+| ⏳ | Ch. 9 | [Selected topic: Modern Bayesian Computation](09_VI_GP.qmd) | TBA | [L11](lectures/L11.html) |
 
 ## Recommended Textbooks
 

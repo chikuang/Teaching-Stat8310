@@ -68,7 +68,10 @@ In the conjugate case where $\tau_0^2$ is proportional to $\sigma^2$, we showed 
 p(\sigma^2 \mid y_1,\ldots,y_n)
 $$ is an inverse-gamma distribution. In this setting, MC samples of $(\theta,\sigma^2)$ from the joint posterior distribution can be obtained by the following two-step procedure:
 
-::: callout-algorithm
+::: {#alg-direct-normal}
+
+## Direct sampling for the conjugate normal model
+
 1.  Sample $$
     \sigma^{2(s)} \sim p(\sigma^2 \mid y_1,\ldots,y_n),
     $$ which is an inverse-gamma distribution.
@@ -180,7 +183,10 @@ $$
 
 A similar expression holds for $\tilde{\sigma}^2$.
 
-::: {.callout-example title="Midge data"}
+::: {#exm-midge}
+
+## Midge data
+
 We illustrate the discrete (grid-based) posterior approximation using the *midge data* from @hoff:2009:book. The sample summaries are $$
 n = 9, \qquad \bar y = 1.804, \qquad s^2 = 0.017.
 $$
@@ -411,7 +417,10 @@ p(\theta,\sigma^2 \mid y_1,\ldots,y_n)
 $$ as $s \to \infty$.\
 This iterative procedure is known as the **Gibbs sampler**, a special case of Markov chain Monte Carlo (MCMC) methods.
 
-::: {.callout-algorithm title="Gibbs Sampler"}
+::: {#alg-gibbs-normal}
+
+## Gibbs Sampler
+
 1.  Sample $$
     \theta^{(s+1)} \sim p\!\left(\theta \mid \tilde{\sigma}^{2(s)}, y_1,\ldots,y_n\right).
     $$
@@ -726,6 +735,8 @@ In this Figure:
 
 ## Gibbs sampler using an R package
 
+We now fit the model in @exm-midge using JAGS. Compare its posterior summaries with the draws from @alg-gibbs-normal.
+
 So far, we have implemented the Gibbs sampler by hand in R. In practice, a common alternative is to use a package interface to [**JAGS**](https://mcmc-jags.sourceforge.io/), such as [`rjags`](https://cran.r-project.org/package=rjags) or a higher-level wrapper like [`jagsUI`](https://cran.r-project.org/package=jagsUI). These tools let us specify the model, data, and parameters to monitor, and then run the Gibbs sampler automatically. Note that these packages require [**JAGS**](https://mcmc-jags.sourceforge.io/) to be installed on your system. See the [jagsUI package documentation](https://cran.r-project.org/web/packages/jagsUI/jagsUI.pdf) and the [JAGS appendix](App_B-jags.qmd).
 
 ### Example: using `jagsUI`
@@ -823,7 +834,10 @@ $$
 
 the Gibbs sampler generates a sequence of samples by updating each component from its **full conditional distribution**.
 
-::: {.callout-algorithm title= "Gibbs sampling updates"}
+::: {#alg-gibbs-sweep}
+
+## Gibbs sampling updates
+
 
 At iteration $s$:
 
@@ -882,7 +896,10 @@ $$
 
 is therefore a **Markov chain**.
 
-::: {.callout-definition title="Markov property"}
+::: {#def-markov-property}
+
+## Markov property
+
 A sequence of random variables $\{\boldsymbol{\phi}^{(s)}\}$ has the **Markov property** if the distribution of each new sample depends only on the previous sample, and not on any earlier samples. Formally, for all $s$,
 
 $$
@@ -893,7 +910,10 @@ s-1)}).
 $$
 :::
 
-::: {.callout-definition title="Markov chain"}
+::: {#def-markov-chain}
+
+## Markov chain
+
 
 A **Markov chain** is a sequence of random variables $\{\boldsymbol{\phi}^{(s)}\}$ that satisfies the Markov property. In other words, it is a sequence where the distribution of each new sample depends only on the immediately preceding sample.
 
@@ -945,7 +965,10 @@ $$
 \textbf{Markov Chain Monte Carlo (MCMC)}.
 $$
 
-::: {.callout-example title="semiconjugate normal model"}
+::: {#exm-semiconjugate}
+
+## Semiconjugate normal model
+
 
 In the semiconjugate normal model, the Gibbs sampler produces samples
 

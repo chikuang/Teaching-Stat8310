@@ -63,7 +63,10 @@ $$ where $p(y) = \int p(y \mid \theta) \pi(\theta) d\theta$ is the marginal like
 -   May not reflect true prior beliefs
 -   Modern computing makes non-conjugate priors feasible
 
-::: {.callout-example title = "Why Conjugate Priors?"}
+::: {#exm-conjugacy}
+
+## Why Conjugate Priors?
+
 
 Let's look a simple example to illustrate the convenience of conjugate priors. Consider a Binomial model with unknown success probability $\theta$ and known number of trials $n$. We can use a Beta prior for $\theta$.
 
@@ -94,7 +97,10 @@ Thus, the **Posterior** is $\theta \mid y \sim \text{Beta}(\alpha + y, \beta + n
 
 We study Bayesian inference for a binomial proportion $\theta$ when the sample size $n$ is fixed. In this example, we want to see what is the procedure of doing Bayesian inference
 
-::: {.callout-example title = "Happiness Data"}
+::: {#exm-happiness}
+
+## Happiness Data
+
 
 In the 1998 General Social Survey, each female respondent aged 65 or over was asked whether she was generally happy.
 
@@ -110,7 +116,7 @@ $$ where $n = 129$.
 Because we lack information that distinguishes individuals, it is reasonable to treat the responses as **exchangeable**.\
 That is, before observing the data, the labels or ordering of respondents carry no information.
 
-Since the sample size $n$ is small relative to the population size $N$ of senior women, results from the [previous chapter](02_probability.qmd#exchangeability) justify the following modeling approximation.
+Since the sample size $n$ is small relative to the population size $N$ of senior women, the results on [exchangeability](02_probability.qmd#exchangeability) in @thm-de-finetti justify the following modeling approximation.
 
 **Modeling Assumptions**: Our beliefs about $(Y_1,\ldots,Y_{129})$ are described by:
 
@@ -372,7 +378,10 @@ The uniform prior distribution has $\pi(\theta) = 1$ for all $\theta\in [0,1]$. 
 \pi(\theta)=\frac{\Gamma(2)}{\Gamma(1) \Gamma(1)} \theta^{1-1}(1-\theta)^{1-1}=\frac{1}{1 \times 1} 1 \times 1=1
 $$ for all $\theta \in[0,1]$.
 
-::: {.callout-definition title = "Gamma function"}
+::: {#def-gamma-function}
+
+## Gamma function
+
 
 The gamma function is defined as $$
 \Gamma(x)=\int_0^{\infty} t^{x-1} e^{-t} d t, \quad x>0.
@@ -415,7 +424,10 @@ Note that, there is a one-to-one correspondence between the prior distribution p
 
 We have seen the beta-binomial example twice, which is an example of **conjugate prior**, let's definite this formally,
 
-::: {.callout-definition title="Conjugate prior"}
+::: {#def-conjugate-prior}
+
+## Conjugate prior
+
 A class $\mathcal{P}$ of prior distribution for $\theta$ is said **conjugate** for the likelihood function $p(y \mid \theta)$ if for every prior distribution $\pi(\theta) \in \mathcal{P}$, the corresponding posterior distribution $p(\theta \mid y)$ is also in $\mathcal{P}$, that is $$
 \pi(\theta) \in \mathcal{P} \Rightarrow p(\theta \mid y) \in \mathcal{P}.
 $$
@@ -502,7 +514,10 @@ ggplot(df, aes(x = theta, y = post_density, colour = n)) +
 
 An important feature of Bayesian inference is the existence of a **predictive distribution** for new observations.
 
-::: {.callout-definition title="Posterior Predictive Distribution"}
+::: {#def-posterior-predictive}
+
+## Posterior Predictive Distribution
+
 The posterior predictive distribution for a new observation $Y_{\text{new}}$ given the observed data $y$ is obtained by integrating over the posterior distribution of $\theta$.
 :::
 
@@ -530,7 +545,10 @@ $$
 
 :::
 
-::: {.callout-example}
+::: {#exm-uniform-prediction}
+
+## Prediction under a uniform prior
+
 
 The uniform prior distribution on \[0,1\], also known as the $\text{Beta}(1,1)$ prior, can be interpreted as containing the same information as a hypothetical prior dataset consisting of one success (“1”) and one failure (“0”).
 
@@ -570,7 +588,10 @@ Thus, even when no successes have been observed, the Bayesian predictive distrib
 
 If it often desirable to identify the regions of the parameter space that are likely to contain the true value of the parameter. To do this, after observing the data $Y=y$, we can construct an interval $[\ell(y),u(y)]$ that is likely to contain the true value of $\theta$, i.e., the probability that $\ell(y)<\theta<u(y)$ is large. There are two different ways to interpret this probability, leading to the concepts of **Bayesian coverage** and **frequentist coverage**.
 
-::: {.callout-definition title="Bayesian Coverage"}
+::: {#def-bayesian-coverage}
+
+## Bayesian Coverage
+
 
 An interval $[\ell(y), u(y)]$, based on the observed data $Y = y$, has 100(1-$\alpha$)% Bayesian coverage for $\theta$ if
 $$
@@ -579,7 +600,10 @@ $$
 
 :::
 
-::: {.callout-definition title = "Frequentist Coverage"}
+::: {#def-frequentist-coverage}
+
+## Frequentist Coverage
+
 
 A random interval $[\ell(Y ), u(Y )]$ has 100(1-$\alpha$)% frequentist coverage for $\theta$ if, before the data are gathered,
 $$
@@ -679,7 +703,10 @@ $$
 $$
 
 
-::: {.callout-example title = "Binomial Sampling with a Uniform Prior" }
+::: {#exm-binomial-interval}
+
+## Binomial Sampling with a Uniform Prior
+
 
 Suppose we observe $n = 10$ conditionally independent Bernoulli trials and obtain $Y = 2$ successes. Using a uniform prior for $\theta$, $\theta \sim \mathrm{Beta}(1,1),$
 the posterior distribution is
@@ -750,7 +777,10 @@ The Figure above illustrates the posterior distribution of $\theta$ for the bino
 
 This observation suggests that the quantile-based interval may not be the most efficient way to summarize posterior uncertainty. In particular, it motivates a more restrictive type of credible region that concentrates on the most plausible parameter values.
 
-::: {.callout-definition title = "HPD region"}
+::: {#def-hpd}
+
+## HPD region
+
 
 A $100(1-\alpha)\%$ *HPD region* is a subset of the sample space, $s(y) \subset \Theta$ such that:
 
@@ -916,11 +946,14 @@ This procedure guarantees that the retained region consists of the most probable
 
 If the posterior density is **unimodal**, the HPD region will typically be a single interval. However, if the posterior density is **multimodal** (having multiple peaks), the HPD region need not be an interval; it may consist of several disjoint subsets of the parameter space.
 
-::: {.callout-example title = "(Continue) Binomial Sampling with a Uniform Prior" }
+::: {#exm-binomial-hpd}
 
-In the binomial example with $n=10$, $Y=2$, and a uniform prior, the posterior distribution is $\mathrm{Beta}(3,9)$.
+## HPD and equal-tailed intervals
 
-For this posterior:
+
+In @exm-binomial-interval with $n=10$, $Y=2$, and a uniform prior, the posterior distribution is $\mathrm{Beta}(3,9)$.
+
+Using @def-hpd, we can compare two intervals for this posterior.
 
 - The 95% quantile-based credible interval is approximately $[0.06,\,0.52]$.
 - The 95% HPD region is approximately $[0.04,\,0.48]$.
@@ -1372,7 +1405,10 @@ This completes posterior inference and prediction for the Gamma-Poisson model.
 ## Example: Birth rates
 
 
-::: {.callout-example title="Birth rates"}
+::: {#exm-birth-rates}
+
+## Birth rates
+
 
 Over the course of the 1990s, the General Social Survey collected data on the educational attainment and number of children of women who were 40 years old at the time of participation in the survey.
 These women were in their 20s during the 1970s, a period of historically low fertility rates in the United States.
@@ -1909,7 +1945,10 @@ In this sense, the prior distribution
 $p(\phi \mid n_0, t_0)$ contains the same amount of information
 as would be obtained from $n_0$ independent observations from the population.
 
-::: {.callout-example title="Binomial model in Exponential Family"}
+::: {#exm-binomial-family}
+
+## Binomial model in Exponential Family
+
 
 The exponential family representation of the binomial$(\theta)$ model can be obtained from the density of a single Bernoulli random variable:
 
@@ -2024,7 +2063,10 @@ $$
 
 :::
 
-::: {.callout-example title="Poisson Model in Exponential Family"}
+::: {#exm-poisson-family}
+
+## Poisson Model in Exponential Family
+
 
 The Poisson$(\theta)$ model can also be written in exponential family form.
 

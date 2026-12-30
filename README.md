@@ -47,3 +47,31 @@ snippets use **Show code**. Quarto’s native disclosure controls support
 keyboard access and use the course’s Cosmo-blue palette. Results and
 figures are displayed outside the folded code, in pale blue output
 panels with a visible **Output** label and a darker left border.
+
+Use the chapter controls to expand or collapse all code and adjust the
+text size of code and console output. Use Quarto IDs such as
+`{#exm-rate-comparison}` and cite them with `@exm-rate-comparison`.
+The chapter source contains the title as a heading inside each numbered
+block. Quarto numbers examples, definitions, theorems and algorithms.
+
+## HTML lecture slides
+
+The homepage includes the generated directory from `_slides/_list.md`.
+Edit the three text files in `_slides/` and the corresponding R examples.
+Each deck starts with a single hash heading. A line beginning with a colon
+starts an outline section. Each following line represents one slide, with
+a vertical bar separating fields. The final page poses a question.
+The examples run with R, JAGS, rjags and coda. The build uses Node and KaTeX
+for local equation typesetting. No external slide server is needed.
+
+```sh
+npm ci --prefix _slides --ignore-scripts
+node _slides/build.mjs
+quarto render --to pdf --no-clean
+quarto render --to html --no-clean
+```
+
+Publish the complete book including the lectures directory. Arrow keys
+navigate, O opens the outline and F toggles full screen. The page number
+returns to the matching lecture on the homepage. The Notes link opens
+the corresponding chapter or numbered example in a separate tab.

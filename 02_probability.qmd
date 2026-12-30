@@ -19,14 +19,20 @@
 
 Probability is a way to express rational beliefs.
 
-::: {.callout-definition title="Belief Functions"}
+::: {#def-belief-functions}
+
+## Belief Functions
+
 
 A **belief function** $\mathrm{Be}(\cdot)$ is a function that assigns number to statements such that the large the number, the higher the degree of belief.
 
 :::
 
 
-::: {.callout-example title = "Belief function"}
+::: {#exm-belief-scale}
+
+## Belief function
+
 
 Let $F, G$, and $H$ be three possibly overlapping statements about the world.
 
@@ -62,7 +68,10 @@ Some more notations:
 
 -   Let $F \wedge G$ denote the conjunction (and) of statements $F$ and $G$, meaning that both $F$ and $G$ are true.
 
-::: {.callout-definition title = "Axioms of Beliefs"}
+::: {#def-belief-axioms}
+
+## Axioms of Beliefs
+
 
 It has been argued by many that any function that is to numerically represent our beliefs should have the following properties:
 
@@ -82,7 +91,10 @@ How should we interpret these properties, and do they make sense?
 
 -   B3 is a bit trickier. To see why it makes sense, imagine you have to decide whether or not $F$ and $G$ are true, knowing that $H$ is true. You could do this by first deciding whether or not $G$ is true given $H$, and if so, then deciding whether or not $F$ is true given $G$ and $H$.
 
-::: {.callout-definition title = "Axioms of Probability"}
+::: {#def-probability-axioms}
+
+## Axioms of Probability
+
 
 Recall the notation from (elementary) probability that, $F\cup G$ means F or G, and $F\cap G$ means F and G, and $\emptyset$ is the empty set.
 
@@ -102,7 +114,10 @@ You can see that, a probability function satisfy P1--P3 also satisfies B1--B3. T
 
 ## Events, Partitions and Bayes' Rule
 
-::: {.callout-definition title = "Partition of a set"}
+::: {#def-partition}
+
+## Partition of a set
+
 
 
 A collectiion of sets $\{H_1,\dots,H_K\}$ is a partition of another set $\mathcal{H}$ if
@@ -115,7 +130,10 @@ A collectiion of sets $\{H_1,\dots,H_K\}$ is a partition of another set $\mathca
 
 In the context of indetifying which of several statements is true, if $\mathcal{H}$ is the set of all possible truths and $\{H_1,\dots,H_K\}$ is a partition of $\mathcal{H}$, then exactly one set $H_j$ contains the truth.
 
-::: {.callout-example title = "Model correctness"}
+::: {#exm-model-correctness}
+
+## Model correctness
+
 
 Let $\mathcal{H}$ be the status of a statistical model.
 
@@ -142,7 +160,10 @@ Suppose $\{H_1,\dots,H_K\}$ is a partition of $\mathcal{H}$,$\mathrm{Pr}(\mathca
     \mathrm{Pr}(H_j \mid E)=\frac{\mathrm{Pr}(E \mid H_j) \mathrm{Pr}(H_j)}{\mathrm{Pr}(E)}=\frac{\mathrm{Pr}(E \mid H_j) \mathrm{Pr}(H_j)}{\sum_{k=1}^K \mathrm{Pr}(E \mid H_k) \mathrm{Pr}(H_k)}
     $$
 
-::: callout-example
+::: {#exm-income-education}
+
+## Education and income
+
 
 A subset of the 1996 General Social Survey includes data on the education level and income for a sample of males over 30 years of age. Let {H1,H2,H3,H4} be the events that a randomly selected person in this sample is in, respectively, the lower 25th percentile, the second 25th percentile, the third 25th percentile and the upper 25th percentile in terms of income. By definition,
 
@@ -166,7 +187,10 @@ $$ This calculation reminds us that Bayes’ rule does not determine what our *b
 
 ## Independence
 
-::: {.callout-definition title="(Conditional) Independence"}
+::: {#def-independence}
+
+## (Conditional) Independence
+
 Two events $F$ and $G$ are conditionally independent, if given $H$, we have $\mathrm{Pr}(F \cap G \mid H) = \mathrm{Pr}(F\mid H)\mathrm{Pr}(G\mid H)$.
 :::
 
@@ -181,7 +205,10 @@ $$
 Thus, conditional independence implies that $\mathrm{Pr}(F \mid H \cap G) = \mathrm{Pr}(F\mid H)$. In other words, if we know $H$ is true, and $F$ and $G$ are conditionally independent given $H$, then knowing $G$ does not change our belief about $F$.
 
 
-::: {.callout-example title = "Conditional independence"}
+::: {#exm-conditional-independence}
+
+## Conditional independence
+
 
 Let’s consider the conditional dependence of $F$ and $G$ when $H$ is assumed to be true in the following two situations:
 
@@ -210,7 +237,10 @@ Think: In both of these situations, H being true implies a relationship between 
 Let $Y$ be a random variable and let $\mathcal{Y}$ be the set of all possible values that $Y$ can take. If $\mathcal{Y}$ is countable, meaning that $\mathcal{Y} = \{y_1,y_2,\dots\}$, then $Y$ is a discrete random variable.
 
 
-::: {.callout-definition title = "Probability mass function"}
+::: {#def-pmf}
+
+## Probability mass function
+
 
 The event that the outcome $Y$ of our survey has the value $Y$ is expressed as $\{Y=y\}$. For each $y\in\mathcal{Y}$, the shorthand notation for $\mathrm{Pr}(Y=y)$ is $p(y)$, and $p(\cdot)$ is called the **probability mass function** of $Y$, and with two properties
 
@@ -223,7 +253,10 @@ The event that the outcome $Y$ of our survey has the value $Y$ is expressed as $
 General probability statements about $Y$ can be derived from the pdf/pmf, for example, for any subset $A \subseteq \mathcal{Y}$, we have $\mathrm{Pr}(Y\in A) = \sum_{y\in A} p(y)$. When we have two disjoint subsets $A$ and $B$ of $\mathcal{Y}$, we have $$\mathrm{Pr}(Y\in A \cup B) = \mathrm{Pr}(Y\in A) + \mathrm{Pr}(Y\in B)=\sum_{y\in A} p(y) + \sum_{y\in B} p(y).$$
 
 
-::: {.callout-example title = "Binomial distribution"}
+::: {#exm-binomial}
+
+## Binomial distribution
+
 
 Let $Y$ be the number of successes in $n$ independent Bernoulli trials, each with probability of success $\theta$. Then, $Y$ follows a Binomial distribution with parameters $n$ and $\theta$, denoted as $Y \sim \mathrm{Binomial}(n,p)$. The probability mass function of $Y$ is given by $$
 p(y) = \mathrm{Pr}(Y=y) = \binom{n}{y} \theta^y (1-\theta)^{n-y}, \quad y=0,1,2,\dots,n.
@@ -239,7 +272,10 @@ $$
 If $\mathcal{Y}$ is uncountable, for example, $\mathcal{Y} = \mathbb{R}$ or $\mathcal{Y} = (0,1)$, then $Y$ is a continuous random variable. In this case, we cannot list all possible values of $Y$ and assign probabilities to each value. Instead, we use a probability distribution to describe the distribution of $Y$. That is, the cummulative distribution function (cdf) defined as follows.
 
 
-::: {.callout-definition title = "Cummulative distribution function"}
+::: {#def-cdf}
+
+## Cumulative distribution function
+
 
 The **cumulative distribution function** (cdf) of a continuous random variable $Y$ is defined as $$
 F(y) = \mathrm{Pr}(Y \leq y), \quad y \in \mathcal{Y}.
@@ -263,7 +299,10 @@ $$ Also, $\mathrm{Pr}(Y \leq a) = F(a)$ and $\mathrm{Pr}(Y > a) = 1 - F(a)$.
 
 In this subsection, we discuss a few ways to describe probability distributions: quantiles and moments. They are used to describe the behaviour of the distribution compressing them into summary statistics.
 
-::: {.callout-definition title = "Expectation (Mean)"}
+::: {#def-expectation}
+
+## Expectation (Mean)
+
 
 The **expectation** or **mean** of a random variable $Y$ can be thought as the centre of mass or the location of the distribution, which is defined as
 
@@ -368,7 +407,10 @@ The mean is widely used in statistics and data analysis for several reasons:
 
 :::
 
-::: {.callout-definition title = "Variance and Standard Deviation"}
+::: {#def-variance}
+
+## Variance and Standard Deviation
+
 
 The **variance** of a random variable $Y$ measures the spread or dispersion of the distribution, and is defined as $$
 \mathrm{Var}(Y) = E\left[(Y - E(Y))^2\right] = E[Y^2]- E^2[Y].
@@ -377,7 +419,10 @@ $$ The standard deviation is the square root of the variance, denoted as $\mathr
 :::
 
 
-::: {.callout-definition title = "Quantile"}
+::: {#def-quantile}
+
+## Quantile
+
 
 The **quantile** of order $\alpha$ of a random variable $Y$ is defined as the value $y_\alpha$ such that $$
 \mathrm{Pr}(Y \leq y_\alpha) = F(y_\alpha) = \alpha
@@ -433,7 +478,10 @@ The subscripts of density functions are often dropped, in which case the type of
 -   $p(y_2 \mid y_1)=p_{Y_2\mid Y_1}(y_2 \mid y_1)$ is the conditional density of $Y_2$ given $\{Y_1=y_1\}$, and so on.
 
 
-::: {.callout-example title = "Joint distribution of education and income"}
+::: {#exm-education-joint}
+
+## Joint distribution of education and income
+
 
 Suppose a sociological study reports the following joint distribution of parents’ education level and children’s income level in a population.
 
@@ -487,7 +535,10 @@ Thus, our conclusion from the table is, among children whose parents have a coll
 
 Let $Y_1$ and $Y_2$ be two continuous random variables with possible values in $\mathcal{Y}_1$ and $\mathcal{Y}_2$, respectively. The **joint distribution** of $Y_1$ and $Y_2$ describes the probability of various combinations of values that $(Y_1,Y_2)$ can take. We again work with the cumulative distribution function (cdf). The definition is given as follows.
 
-::: {.callout-definition title = "Joint cumulative distribution function and joint density"}
+::: {#def-joint-density}
+
+## Joint cumulative distribution function and joint density
+
 
 Given a continuous joint cdf $F_{Y_1 Y_2}(y_1,y_2)$, there is a function $p_{Y_1,Y_2}$ such that $$
 F_{Y_1,Y_2}(a,b) = \int_{-\infty}^a \int_{-\infty}^b p_{Y_1,Y_2}(y_1,y_2) dy_2 dy_1,
@@ -580,7 +631,10 @@ $$
 
 ## Exchangeability
 
-::: {.callout-definition title = "Exchangeability"}
+::: {#def-exchangeability}
+
+## Exchangeability
+
 
 A sequence of random variables $Y_1,Y_2,\dots,Y_n$ is **exchangeable** if for any permutation $\pi$ of the indices $\{1,2,\dots ,n\}$, we have $$
 p(y_1,y_2,\dots,y_n) = p(y_{\pi(1 )},y_{\pi(2)},\dots,y_{\pi(n)}).
@@ -590,7 +644,10 @@ $$
 
 In other words, the joint density of an exchangeable sequence is invariant to the order of the random variables. That is, the labels contains no information about the outcome.
 
-::: {.callout-example title = "Defective Items in a Production Batch"}
+::: {#exm-defective-items}
+
+## Defective Items in a Production Batch
+
 
 Suppose a factory produces a large batch of items. Each item may be either **defective** or **non-defective**.
 
@@ -661,34 +718,45 @@ This probability depends **only on the number of defective items**, not their or
 
 Thus, we have exchangeability, even though the $Y_i$ are not independent under this model of belief.
 
-::: callout-theorem
+::: {#thm-conditional-iid}
+
+## Conditional independence and exchangeability
+
 **Conditional i.i.d. given a latent parameter implies marginal exchangeability.** That is, if $\theta \sim p(\theta)$ and $Y_1,\dots,Y_n$ are conditionally i.i.d. given $\theta$, then $Y_1,\dots,Y_n$ (i.e., unconditional on $\theta$) are exchangeable.
 :::
 
-For the Proof, see page 28 in Hopf (2009).
+For a proof of @thm-conditional-iid, see Hoff (2009, p. 28).
 
 ## de Finetti's Theorem
 
 As of now, we have seen that conditional i.i.d. given a latent parameter implies marginal exchangeability. For example, $$
 \begin{cases}
-Y_1,\dots,Y_n \mid \theta \stackrel{i.i.d.}{\sim}  \\
+Y_1,\dots,Y_n \mid \theta \stackrel{i.i.d.}{\sim} p_Y(\cdot\mid\theta) \\
 \theta \sim p(\theta) \end{cases} \implies Y_1,\dots,Y_n \text{ are exchangeable}.
 $$
 
-The converse is also true, as stated in de Finetti's theorem.
+For an infinitely exchangeable sequence, @thm-de-finetti gives the converse of @thm-conditional-iid.
 
-::: {.callout-theorem title="de Finetti's Theorem"}
+::: {#thm-de-finetti}
 
-Let $Y_i\in\mathcal{Y}$ for all $i \in\{1,2,\dots,n\}$ be an exchangeable sequence of random variables. Then, there exists a parameter space $\Theta$ and a prior distribution $p(\theta)$ on $\Theta$ such that the joint distribution of $Y_1,\dots,Y_n$ can be represented as $$
-p(y_1,\dots,y_n) = \int_{\Theta} \left\{\prod_{i=1}^n p_Y(y_i \mid \theta)\right\} p(\theta) d\theta,
-$$ where $p_Y(y \mid \theta)$ is a probability density function on $\mathcal{Y}$ for each $\theta \in \Theta$. The prior and sampling model depend on the form of the belief model $p(y_1,\dots,y_n)$.
+## de Finetti's Theorem
+
+
+Suppose every finite segment of the real-valued sequence $Y_1,Y_2,\ldots$ is exchangeable in the sense of @def-exchangeability. There is a random probability measure $F$ such that, conditional on $F$, the observations are independent with common distribution $F$. If $G$ is the distribution of $F$, then for every $n$ and all Borel sets $A_1,\ldots,A_n$,
+
+$$
+\Pr(Y_1\in A_1,\ldots,Y_n\in A_n)
+= \int \prod_{i=1}^n F(A_i)\,dG(F).
+$$
+
+For binary observations, $F$ is determined by the success probability $\theta=F(\{1\})$. For density models, we use $p_Y(y\mid\theta)$ for the conditional density and $p(\theta)$ for the mixing density when these densities exist.
 
 :::
 
 The probability distribution $p(\theta)$ represents our belief about the outcomes $\{Y_1,Y_2,\dots,Y_n\}$, induced by our belief model $p(y_1,\dots,y_n)$. That is,
 
 -   $p(\theta)$ represents our belief about $\lim_{n\to\infty} \sum Y_i/n$ in the binary sense
--   $p(\theta)$ represents our belief about $\lim_{n\to\infty} \sum (Y_i\le c)/n$ for each $c$ in the general case.
+-   $p(\theta)$ represents our belief about $\lim_{n\to\infty} \sum \mathbf{1}\{Y_i\le c\}/n$ for each $c$ in the general case.
 
 The main idea of this and the previous section is as follows $$
 \begin{aligned}
